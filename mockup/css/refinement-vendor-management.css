@@ -1,0 +1,110 @@
+/* Vendor management review pages. */
+.vendor-manage {
+  min-width: 0;
+  color: #26394c;
+}
+
+.vendor-manage__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+  margin-bottom: 21px;
+}
+
+.vendor-manage__intro { min-width: 0; }
+.vendor-manage__intro .eyebrow { margin: 0 0 6px; color: #168b4a; font-size: .7rem; font-weight: 650; letter-spacing: .08em; }
+.vendor-manage__intro h1 { margin: 0 0 5px; font-size: clamp(1.6rem, 2.2vw, 2rem); font-weight: 630; letter-spacing: -.035em; line-height: 1.2; }
+.vendor-manage__intro p:last-child { margin: 0; color: #8090a1; font-size: .88rem; line-height: 1.5; }
+
+.vendor-reviewer { display: flex; align-items: center; gap: 8px; color: #84949f; font-size: .72rem; white-space: nowrap; }
+.vendor-reviewer select { max-width: 200px; min-height: 34px; padding: 6px 28px 6px 10px; border: 1px solid #dfe9e3; border-radius: 8px; background: #fff; color: #465e55; font: inherit; font-size: .75rem; }
+.vendor-manage :is(input, select, textarea, button, a):focus-visible { outline: 2px solid #168b4a; outline-offset: 2px; }
+.vendor-manage :is(input, select, textarea) { max-width: 100%; }
+.vendor-manage :is(input, select, textarea):disabled { opacity: .65; cursor: not-allowed; }
+.vendor-manage .button { min-height: 38px; padding: 8px 13px; border-radius: 9px; font-size: .8rem; font-weight: 620; }
+
+.vendor-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; margin-bottom: 20px; }
+.vendor-metric { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; min-height: 122px; padding: 17px 19px; border: 1px solid #e2eae6; border-radius: 12px; background: #fff; box-shadow: 0 7px 20px rgb(21 66 39 / 3%); }
+.vendor-metric > span, .vendor-metric > small { color: #83939f; font-size: .77rem; line-height: 1.4; }
+.vendor-metric strong { overflow-wrap: anywhere; color: #26394c; font-size: clamp(1.3rem, 2vw, 1.8rem); font-weight: 640; line-height: 1.25; }
+.vendor-columns { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, .9fr); align-items: start; gap: 16px; }
+.vendor-columns > * { min-width: 0; }
+.vendor-panel { min-width: 0; padding: 20px; border: 1px solid #e2eae6; border-radius: 12px; background: #fff; box-shadow: 0 7px 20px rgb(21 66 39 / 3%); }
+.vendor-panel__heading { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 17px; }
+.vendor-panel__heading :is(h2, h3) { margin: 0; color: #2e4353; font-size: 1rem; font-weight: 640; line-height: 1.35; }
+.vendor-panel__heading p { margin: 4px 0 0; color: #83929e; font-size: .77rem; line-height: 1.5; }
+.vendor-panel > p { color: #708292; font-size: .82rem; line-height: 1.55; }
+.vendor-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+.vendor-panel .vendor-actions { margin-top: 17px; }
+
+.vendor-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin-bottom: 14px; }
+.vendor-toolbar :is(input, select) { min-width: 0; min-height: 39px; padding: 8px 11px; border: 1px solid #dfe8e4; border-radius: 9px; background: #fff; color: #405267; font: inherit; font-size: .8rem; }
+.vendor-toolbar input { flex: 1 1 230px; }
+.vendor-toolbar select { flex: 0 1 180px; }
+.vendor-toolbar .button { flex: 0 0 auto; }
+.vendor-order-list, .vendor-inquiry-list { display: grid; gap: 11px; min-width: 0; }
+.vendor-order-card, .vendor-inquiry-card { min-width: 0; padding: 17px 19px; border: 1px solid #e2eae6; border-radius: 12px; background: #fff; box-shadow: 0 5px 18px rgb(21 66 39 / 3%); }
+.vendor-order-card__top { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; }
+.vendor-order-card__top :is(h2, h3, strong), .vendor-inquiry-card :is(h2, h3, strong) { color: #2b4052; font-size: .9rem; font-weight: 640; line-height: 1.4; }
+.vendor-order-card__top :is(h2, h3), .vendor-inquiry-card :is(h2, h3) { margin: 0; }
+.vendor-order-card__meta { display: flex; flex-wrap: wrap; gap: 5px 15px; margin: 9px 0 0; color: #7c8d9b; font-size: .75rem; line-height: 1.5; }
+.vendor-order-card > p, .vendor-inquiry-card > p { margin: 10px 0 0; color: #687d8d; font-size: .81rem; line-height: 1.55; overflow-wrap: anywhere; }
+.vendor-order-card__actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 15px; padding-top: 13px; border-top: 1px solid #edf1ef; }
+.vendor-inquiry-card .vendor-actions { margin-top: 14px; }
+
+.vendor-status-card { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 16px; padding: 20px; border: 1px solid #dcebe0; border-radius: 12px; background: #f8fcf9; }
+.vendor-status-card :is(h2, h3) { margin: 0 0 5px; color: #28503b; font-size: 1rem; font-weight: 640; }
+.vendor-status-card p { margin: 0; color: #698073; font-size: .81rem; line-height: 1.5; }
+.vendor-hours { min-width: 0; padding: 20px; border: 1px solid #e2eae6; border-radius: 12px; background: #fff; box-shadow: 0 7px 20px rgb(21 66 39 / 3%); }
+.vendor-hours > :is(h2, h3) { margin: 0 0 6px; color: #2e4353; font-size: 1rem; font-weight: 640; }
+.vendor-hours > p { margin: 0 0 17px; color: #83929e; font-size: .78rem; line-height: 1.5; }
+.vendor-hours__row { display: grid; grid-template-columns: minmax(110px, 1fr) minmax(0, 2fr); align-items: center; gap: 12px; min-width: 0; padding: 12px 0; border-top: 1px solid #edf1ef; color: #405568; font-size: .81rem; }
+.vendor-hours__row > :first-child { font-weight: 610; }
+.vendor-hours__controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.vendor-hours__controls :is(input, select) { min-width: 0; min-height: 38px; padding: 7px 9px; border: 1px solid #dfe8e4; border-radius: 8px; background: #fff; color: #405267; font: inherit; font-size: .79rem; }
+.vendor-hours__controls input[type="time"] { width: 130px; }
+.vendor-hours__controls input[type="checkbox"] { min-height: auto; accent-color: #168b4a; }
+.vendor-hours__controls label { display: inline-flex; align-items: center; gap: 6px; }
+.vendor-hours__footer { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 9px; margin-top: 15px; padding-top: 15px; border-top: 1px solid #edf1ef; }
+
+@media (min-width: 900px) {
+  .role-vendor .sidebar { background: #fafcfb; border-right-color: #e4ebe6; }
+  .role-vendor .sidebar nav { gap: 3px; }
+  .role-vendor .sidebar .nav-link { color: #617468; font-weight: 590; }
+  .role-vendor .sidebar .nav-link.is-active, .role-vendor .sidebar .nav-link[aria-current="page"] { background: #e8f5ea; color: #168249; font-weight: 670; }
+}
+
+@media (max-width: 1050px) {
+  .vendor-columns { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 740px) {
+  .vendor-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vendor-reviewer { width: 100%; }
+  .vendor-reviewer select { max-width: min(100%, 240px); }
+  .vendor-toolbar :is(input, select) { flex: 1 1 180px; }
+  .vendor-panel, .vendor-hours { padding: 17px; }
+}
+
+@media (max-width: 520px) {
+  .role-vendor .sidebar { min-width: 0; }
+  .role-vendor .sidebar nav { max-width: 100%; }
+  .role-vendor .sidebar .nav-link { white-space: nowrap; }
+  .vendor-manage__header { align-items: flex-start; margin-bottom: 18px; }
+  .vendor-metrics { gap: 9px; }
+  .vendor-metric:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .vendor-metric { min-height: 105px; padding: 13px 14px; }
+  .vendor-order-card, .vendor-inquiry-card { padding: 15px; }
+  .vendor-order-card__actions { justify-content: flex-start; }
+  .vendor-status-card { padding: 17px; }
+  .vendor-hours__row { grid-template-columns: 1fr; gap: 8px; }
+  .vendor-hours__controls input[type="time"] { width: min(100%, 130px); }
+}
+
+@media (max-width: 370px) {
+  .vendor-metrics { grid-template-columns: 1fr; }
+  .vendor-toolbar :is(input, select) { flex-basis: 100%; }
+  .vendor-actions .button, .vendor-order-card__actions .button, .vendor-hours__footer .button { flex: 1 1 100%; }
+}

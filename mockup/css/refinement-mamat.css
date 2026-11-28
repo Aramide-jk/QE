@@ -1,0 +1,191 @@
+/* MamaT Kitchen review storefront. Other vendor pages retain their existing layout. */
+.role-buyer[data-view="store"] .mamat-store {
+  --mamat-line: #e5ebe7;
+  --mamat-muted: #6d7b8d;
+  color: #243247;
+}
+
+.mamat-hero {
+  display: grid;
+  grid-template-columns: minmax(210px, 29%) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(22px, 3vw, 40px);
+  min-height: 218px;
+  overflow: hidden;
+  border: 1px solid #dfe9e1;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 9px 30px rgb(33 65 46 / 5%);
+}
+.mamat-hero__cover { width: 100%; height: 218px; object-fit: cover; }
+.mamat-hero__body { min-width: 0; padding: 22px 0; }
+.mamat-hero__body .eyebrow { margin-bottom: 8px; color: #15914b; font-size: .7rem; font-weight: 650; letter-spacing: .07em; }
+.mamat-hero__body h1 { margin: 0 0 12px; color: #223246; font-size: clamp(1.7rem, 2.7vw, 2.25rem); font-weight: 620; letter-spacing: -.035em; }
+.mamat-hero__meta,
+.mamat-hero__service { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 17px; }
+.mamat-hero__meta { color: #65778a; font-size: .81rem; }
+.mamat-hero__meta > span:not(.pill),
+.mamat-hero__service > span { display: inline-flex; align-items: center; gap: 6px; }
+.mamat-hero__meta > span:nth-child(2) { color: #40536b; }
+.mamat-hero__body > p:not(.eyebrow) { margin: 12px 0 12px; color: #6d7b8d; font-size: .87rem; line-height: 1.45; }
+.mamat-hero__service { color: #178a49; font-size: .79rem; font-weight: 550; }
+.mamat-hero__action { display: grid; justify-items: start; gap: 8px; width: 165px; margin-right: 26px; }
+.mamat-hero__action .button { min-height: 43px; width: 100%; background: #edf7f0; }
+.mamat-hero__action small { color: #8793a1; font-size: .72rem; line-height: 1.4; }
+
+.mamat-categories {
+  position: sticky;
+  z-index: 18;
+  top: 0;
+  display: flex;
+  gap: 8px;
+  margin: 23px 0 25px;
+  padding: 9px 0;
+  overflow-x: auto;
+  background: #f5f5f5;
+  scrollbar-width: thin;
+}
+.mamat-categories button {
+  flex: 0 0 auto;
+  min-height: 42px;
+  padding: 8px 16px;
+  border: 1px solid #e0e8e3;
+  border-radius: 999px;
+  background: #fff;
+  color: #58697c;
+  font-size: .83rem;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.mamat-categories button:hover { border-color: #abd2b7; color: #08813e; }
+.mamat-categories button.is-active { border-color: #cae7d1; background: #e8f6ec; color: #07803c; font-weight: 650; }
+
+.mamat-layout { display: grid; grid-template-columns: minmax(0, 1fr) 310px; align-items: start; gap: 25px; }
+.mamat-menu { min-width: 0; }
+.mamat-menu__intro { display: flex; align-items: end; justify-content: space-between; gap: 15px; margin-bottom: 16px; }
+.mamat-menu__intro .eyebrow { margin-bottom: 4px; color: #1d9252; font-size: .7rem; font-weight: 650; }
+.mamat-menu__intro h2 { margin: 0; font-size: clamp(1.22rem, 1.7vw, 1.45rem); font-weight: 620; }
+.mamat-menu__intro > span { color: #8a96a3; font-size: .8rem; white-space: nowrap; }
+.mamat-menu__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.mamat-item {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  min-width: 0;
+  min-height: 146px;
+  overflow: hidden;
+  border: 1px solid #e4eae6;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 5px 17px rgb(33 65 46 / 4%);
+}
+.mamat-item__photo { display: grid; place-items: center; width: 116px; height: 100%; min-height: 146px; overflow: hidden; background: #edf4ef; color: #83aa8d; }
+.mamat-item__photo img { width: 100%; height: 100%; object-fit: cover; }
+.mamat-item__body { display: flex; flex-direction: column; min-width: 0; padding: 14px; }
+.mamat-item__body h3 { margin: 0 0 4px; font-size: .96rem; font-weight: 620; letter-spacing: -.015em; }
+.mamat-item__body p { margin: 0 0 10px; color: #748195; font-size: .78rem; line-height: 1.43; }
+.mamat-item__bottom { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 7px; margin-top: auto; }
+.mamat-item__bottom strong { color: #27384b; font-size: .91rem; font-weight: 650; white-space: nowrap; }
+.mamat-item__bottom .button { min-height: 34px; padding: 5px 11px; border-color: #cde8d3; border-radius: 8px; font-size: .77rem; font-weight: 640; }
+.mamat-menu__note { margin: 23px 0 0; color: #7e8b98; font-size: .77rem; line-height: 1.5; }
+
+.mamat-cart {
+  position: sticky;
+  top: 92px;
+  overflow: hidden;
+  border: 1px solid #e2eae4;
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgb(33 65 46 / 5%);
+}
+.mamat-cart__heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 19px 20px 15px; border-bottom: 1px solid #edf1ee; }
+.mamat-cart__heading .eyebrow { margin-bottom: 3px; color: #198c4d; font-size: .66rem; font-weight: 650; }
+.mamat-cart__heading h2 { margin: 0; font-size: 1.08rem; font-weight: 630; }
+.mamat-cart__heading > span { padding: 5px 8px; border-radius: 6px; background: #eff7f1; color: #168447; font-size: .71rem; font-weight: 600; white-space: nowrap; }
+.mamat-cart__items { max-height: min(39dvh, 360px); overflow-y: auto; padding: 4px 20px; }
+.mamat-cart__empty { margin: 14px 0; color: #8894a1; font-size: .8rem; line-height: 1.5; }
+.mamat-cart__item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 0; }
+.mamat-cart__item + .mamat-cart__item { border-top: 1px solid #eef1ee; }
+.mamat-cart__item > div:first-child { display: grid; min-width: 0; gap: 2px; }
+.mamat-cart__item strong { font-size: .81rem; font-weight: 620; }
+.mamat-cart__item small { color: #8793a1; font-size: .7rem; line-height: 1.35; overflow-wrap: anywhere; }
+.mamat-cart__item > div:first-child > span { font-size: .75rem; color: #526378; }
+.mamat-cart__stepper { display: inline-flex; flex: 0 0 auto; align-items: center; border: 1px solid #dce8df; border-radius: 8px; }
+.mamat-cart__stepper button { width: 29px; min-height: 30px; border: 0; background: #f2f8f3; color: #0a8842; }
+.mamat-cart__stepper > span { min-width: 24px; font-size: .77rem; text-align: center; }
+.mamat-cart__foot { display: grid; gap: 10px; padding: 16px 20px 20px; border-top: 1px solid #edf1ee; }
+.mamat-cart__foot > div { display: flex; justify-content: space-between; gap: 10px; font-size: .86rem; }
+.mamat-cart__foot > div strong { color: #26374b; font-weight: 650; }
+.mamat-cart__foot > small { color: #85919f; font-size: .71rem; line-height: 1.45; }
+.mamat-cart__foot .button { width: 100%; min-height: 40px; font-size: .81rem; }
+.mamat-mobile-cart { display: none; }
+
+.role-buyer[data-view="cart"] .cart-item__icon { overflow: hidden; }
+.role-buyer[data-view="cart"] .cart-item__icon img { width: 100%; height: 100%; object-fit: cover; }
+
+.mamat-customize .modal__head { display: grid; gap: 13px; padding-right: 0; }
+.mamat-customize__image { width: 100%; height: 170px; border-radius: 13px; object-fit: cover; }
+.mamat-customize .modal__head h2 { margin-bottom: 4px; color: #25374a; font-size: 1.33rem; font-weight: 630; }
+.mamat-customize .modal__head .eyebrow { margin-bottom: 2px; color: #158d4b; font-size: .7rem; }
+.mamat-customize .option-group legend { color: #34475a; font-size: .88rem; font-weight: 640; }
+.mamat-customize .option-row { border-color: #e3eae5; color: #405167; font-size: .83rem; }
+.mamat-customize .option-row strong { font-weight: 580; }
+.mamat-customize form > .row:last-child { justify-content: space-between; gap: 14px; padding-top: 5px; }
+.mamat-customize form > .row:last-child > strong { color: #25374a; font-size: 1.13rem; font-weight: 650; }
+
+@media (max-width: 1190px) {
+  .mamat-hero { grid-template-columns: 28% minmax(0, 1fr); }
+  .mamat-hero__action { grid-column: 2; width: auto; margin: -11px 24px 20px 0; display: flex; align-items: center; }
+  .mamat-hero__action .button { width: auto; }
+  .mamat-hero__action small { max-width: 25ch; }
+  .mamat-hero__cover { height: 100%; min-height: 236px; }
+}
+
+@media (max-width: 999px) {
+  .mamat-layout { display: block; }
+  .mamat-cart { display: none; }
+  .mamat-store { padding-bottom: 90px !important; }
+  .mamat-mobile-cart {
+    position: fixed;
+    z-index: 34;
+    right: 14px;
+    bottom: calc(75px + env(safe-area-inset-bottom));
+    left: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: min(calc(100% - 28px), 560px);
+    margin-inline: auto;
+    padding: 9px 10px 9px 16px;
+    border: 1px solid #c6e4ce;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 12px 35px rgb(20 55 33 / 17%);
+  }
+  .mamat-mobile-cart span { display: grid; gap: 1px; }
+  .mamat-mobile-cart strong { font-size: .84rem; font-weight: 630; }
+  .mamat-mobile-cart small { color: #778697; font-size: .72rem; }
+  .mamat-mobile-cart .button { min-height: 42px; padding-inline: 17px; font-size: .82rem; white-space: nowrap; }
+  .role-buyer[data-view="store"] .toast { bottom: calc(155px + env(safe-area-inset-bottom)); }
+}
+
+@media (max-width: 700px) {
+  .mamat-hero { display: block; }
+  .mamat-hero__cover { width: 100%; height: 160px; min-height: 0; }
+  .mamat-hero__body { padding: 18px 18px 7px; }
+  .mamat-hero__body h1 { font-size: 1.7rem; }
+  .mamat-hero__action { display: flex; align-items: center; grid-column: auto; margin: 0; padding: 10px 18px 18px; }
+  .mamat-hero__action small { max-width: none; }
+  .mamat-categories { margin-block: 16px 18px; }
+  .mamat-menu__grid { grid-template-columns: 1fr; }
+  .mamat-item { grid-template-columns: 108px minmax(0, 1fr); min-height: 130px; }
+  .mamat-item__photo { width: 108px; min-height: 130px; }
+  .mamat-item__body { padding: 11px 12px; }
+  .mamat-customize__image { height: 140px; }
+}
+
+@media (max-width: 380px) {
+  .mamat-hero__action { align-items: flex-start; flex-direction: column; }
+  .mamat-item { grid-template-columns: 98px minmax(0, 1fr); }
+  .mamat-item > img { width: 98px; }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "quickerrand",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@12.3.4",
+  "scripts": {
+    "dev:web": "pnpm --filter @quickerrand/web dev",
+    "build:web": "pnpm --filter @quickerrand/web build",
+    "lint:web": "pnpm --filter @quickerrand/web lint",
+    "typecheck:web": "pnpm --filter @quickerrand/web typecheck",
+    "test:web": "pnpm --filter @quickerrand/web test",
+    "dev:api": "pnpm --filter @quickerrand/api dev",
+    "build:api": "pnpm --filter @quickerrand/api build",
+    "start:api": "pnpm --filter @quickerrand/api start:prod",
+    "lint:api": "pnpm --filter @quickerrand/api lint",
+    "typecheck:api": "pnpm --filter @quickerrand/api typecheck",
+    "test:api": "pnpm --filter @quickerrand/api test",
+    "seed:api": "pnpm --filter @quickerrand/api seed"
+  }
+}

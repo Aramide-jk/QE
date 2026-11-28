@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+:root {
+  --canvas: #f7f9f7;
+  --surface: #ffffff;
+  --surface-subtle: #f1f6f2;
+  --surface-brand-soft: #eaf6ec;
+  --surface-welcome: #d8f3e2;
+  --brand: #008236;
+  --brand-hover: #006c2b;
+  --brand-hero: #16845a;
+  --on-action: #ffffff;
+  --text: #1e2939;
+  --text-muted: #586576;
+  --border: #e2e8e4;
+  --border-strong: #b9d4c0;
+  --focus: #1459b6;
+  --success: #086c37;
+  --success-soft: #eaf6ec;
+  --warning: #875e09;
+  --warning-soft: #fff6e4;
+  --danger: #aa3038;
+  --danger-soft: #fff0f0;
+  --info: #245b82;
+  --info-soft: #eff8fe;
+  --service-food: #d95112;
+  --service-food-soft: #fff0e5;
+  --service-package: #2867c7;
+  --service-package-soft: #e7f0ff;
+  --service-errand: #7b38bd;
+  --service-errand-soft: #f2e9ff;
+  --service-gas-soft: #ffe9e8;
+  --welcome-wave-one: #bdebdc;
+  --welcome-wave-two: #c9f0df;
+  --hero-shape: #2a9369;
+  --star: #ffb000;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-brand-soft: var(--surface-brand-soft);
+  --color-surface-welcome: var(--surface-welcome);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-action: var(--brand);
+  --color-action-hover: var(--brand-hover);
+  --color-brand-hero: var(--brand-hero);
+  --color-on-action: var(--on-action);
+  --color-focus: var(--focus);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-service-food: var(--service-food);
+  --color-service-food-soft: var(--service-food-soft);
+  --color-service-package: var(--service-package);
+  --color-service-package-soft: var(--service-package-soft);
+  --color-service-errand: var(--service-errand);
+  --color-service-errand-soft: var(--service-errand-soft);
+  --color-service-gas-soft: var(--service-gas-soft);
+  --color-welcome-wave-one: var(--welcome-wave-one);
+  --color-welcome-wave-two: var(--welcome-wave-two);
+  --color-hero-shape: var(--hero-shape);
+  --color-star: var(--star);
+  --font-sans: var(--font-geist), Arial, sans-serif;
+  --radius-card: 1rem;
+  --shadow-card: 0 8px 24px rgb(30 41 57 / 0.055);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-geist), Arial, sans-serif;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  transform: translateY(-180%);
+  border-radius: 0.625rem;
+  background: var(--surface);
+  padding: 0.75rem 1rem;
+  color: var(--text);
+  box-shadow: var(--shadow-card);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+button,
+a,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--surface-brand-soft);
+  color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,77 @@
+# QuickErrand mockup user flows
+
+This document specifies the **target** reviewable simulated interactions. It does not authorize production order, payment, eligibility, or safety behavior. Use the IDs in [SCREEN_INVENTORY.md](SCREEN_INVENTORY.md); the implementation uses in-memory `state.view` names, not URL routes. That inventory now records actual partial/planned coverage and parent-reported smoke checks. A flow is complete only when its entry point, navigation, form, action, result, failure recovery, and back/continue route work in the browser. The demo toolbar can load five scenarios without real accounts or services.
+
+Current coverage note: live food option/quantity subtotal, up to two separate gas cylinder inputs and checkout rows, a review-only Admin Pricing form, runner pending/available earnings and payout Processing/Completed/Failed demo, an offline toggle that blocks critical actions, scheduled revalidation with a reschedule dialog, per-workspace vendor status, and reasoned pre-custody admin reassignment are now coded. These late changes were inspected statically here and still need browser checks. Grocery unit/size/substitution and quote revalidation, package failure recovery, custom human review/purchase quote integration, gas actual-weight repricing, and separate Laundry collection/return custody jobs remain missing. Runner/vendor applications and dedicated permission-denied states remain unbuilt. Successful example paths in scenarios A–E do not establish full flow completion.
+
+## Entry, navigation, and shared rules
+
+First launch: `G01 splash → G02 welcome/onboarding → guest browse or G03 sign in/sign up → G05 zone/profile → role home`. Returning signed-in demo users: brief initialization → last authorized role home directly. Returning guests: brief initialization → buyer home directly. Session expiry routes to `G06`, saves safe drafts, and returns to the intended destination after mock sign-in; a stale cart/quote/window is revalidated and requires explicit review. No fixed splash delay. Guest may browse public services/catalogs; placing requests, inquiries, payments, private messages, wallet, and runner actions require mock authentication.
+
+Buyer tabs: Home | Orders | Wallet | Messages | Profile. Runner tabs: Dashboard | Jobs | Wallet | Messages | Profile. Vendor: Overview | Orders | Catalog | Inquiries | Availability | Earnings | Settings. Admin: Queue | Orders/Tasks | People & Providers | Services & Zones | Finance | Support/Disputes | Audit. Role switch is explicit under Profile or the development review toolbar; it changes the workspace, never approval status or financial ownership. Browser back, a role home link, and a non-destructive close route exist from every overlay.
+
+Shared request status is composed from separate **provider decision**, **quote approval**, **payment authorization/capture/refund**, **runner offer/provisional/confirmed assignment**, and **service fulfillment/custody** fields. Never collapse them into a misleading single “confirmed” badge. The prototype uses fixed illustrative prices from a mock platform fee rule; buyers cannot bid or counteroffer on runner earnings. Currency is NGN, schedule windows are shown in `Africa/Lagos`, and the UI avoids exact-arrival promises. Real payment, authentication, messaging, location, and notifications are never contacted.
+
+## Buyer: Food & Drinks
+
+`B01 Home → F01 Food directory → F02 vendor/menu → F03 product sheet → B03 cart → B04 checkout → F04 vendor confirmation → B05 payment → B07 tracking → completion/rating/tip`.
+
+The product sheet opens as a bottom sheet on mobile and dialog on desktop. Required variant selection gates Add to Cart; add-ons and quantity update displayed mock subtotal. Simple products add directly. Cart stays with one vendor. Checkout chooses pickup or delivery, a valid ASAP/window, location if delivery, and eligible runner preference. Vendor accepts, rejects, or proposes a versioned change; changed price/availability pauses progress until buyer explicitly approves. A quote displays expiry and itemized amounts.
+
+Delivery payment sequence: buyer approves quote → mock authorization → provisional eligible runner acceptance → mock capture → confirmed assignment and vendor preparation → ready → runner travels/collects → buyer handover → completion. Provisional acceptance is **not** an instruction to travel. Capture failure releases that acceptance and holds preparation. Pickup path skips runner and delivery fee: vendor accepts → buyer approves quote → capture → prepare → buyer pickup verification. Cancellation stage affects refund presentation.
+
+Recovery: closed/busy/paused vendor, out-of-stock product/modifier, invalid variant, vendor rejection/timeout, expired or changed quote, unavailable slot, no runner, declined/expired offer, failed/cancelled/uncertain payment, delayed pickup, and offline refresh each have an explanation and next action (edit, choose alternative, refresh, retry after status check, cancel, or contact support).
+
+## Buyer: Groceries & Shops and Ask Store
+
+`B01 → F05 shops → F06 store/catalog → item size/unit/quantity → B03 cart → B04/B05 → B07`. Unlisted item branch: `F06 Ask Store → F07 inquiry thread → V05 vendor structured quote → F08 buyer reviews issuer/item/unit/quantity/price/expiry/terms → explicit accept → cart → checkout revalidation`. Chat text alone never changes an order price. Variable-weight/substitution rules must be visible before ordering, and changed quantity/price requires renewed approval.
+
+Recovery: empty search suggests clearing filters or asking store; vendor send failure retains inquiry draft; quote expiry/revision disables acceptance and offers refresh/request new quote; out-of-stock or partial stock routes to a buyer-visible revised quote; guest inquiry opens auth and returns to draft.
+
+## Buyer: Send Package
+
+`B01 → P01 restrictions → P02 pickup/drop-off and contacts, package type/description, size/weight, handling, allowed-content confirmation, window → P03 route/fee and D01 assignment method → simulated auth → provisional runner accept → capture/confirmed job → P04 pickup proof → transit → recipient PIN or approved exception → receipt/rate/tip`.
+
+Precise recipient/address information appears only in the assigned runner view. Unsupported/prohibited/misdeclared packages stop before ordinary dispatch; high-risk requests route to review. Invalid address/contact shows inline correction. No runner, expired offer, preferred decline, open-offer race loss, failed collection, wrong contents, unreachable recipient, PIN failure, and custody dispute present cancellation/reassignment/return/support choices according to stage. An in-custody package never silently vanishes into a generic refund state.
+
+## Buyer: Custom Errand
+
+`B01 → E01 safe category → E02 title/detail/instructions/attachment, locations/stops/recipient, ASAP or schedule → eligibility review → E03 system fee and D01 runner mode → simulated auth/offer/provisional accept/capture → E04 task updates/proof → completion/rate/tip`.
+
+The safe taxonomy is a selectable controlled list in the demo (for example campus document pickup, approved shop collection, and non-regulated local task). Free text supplements a selected category; it does not create an unreviewed category. Unsafe, regulated, ambiguous, or unsupported work is blocked or marked review pending before dispatch. Purchases require a participating vendor quote or explicitly approved payment arrangement; no runner-funded purchases. Scope changes pause work for buyer consent and a revised quote. No buyer-set fee, bids, or counteroffers.
+
+Assignment method: Automatic searches eligible runners; Choose My Runner invites one eligible preferred runner and asks the buyer before fallback; Post to Available Runners opens a bounded eligible pool and first eligible acceptance wins. All modes target offer expiry, rejection, no-runner, and reassignment states. Scheduled requests remain pending until availability/payment/runner checks near the window; no indefinite reserved runner is implied. The current demo can simulate revalidation failure, open a new-window form, and record a reschedule request; it does not independently reconfirm provider capacity or payment readiness.
+
+## Buyer: Cooking Gas Refill preview and Laundry later preview
+
+Home Gas card shows **Unavailable / compliance gate** until documented provider, station, transport, safety, insurance, campus and regulatory approvals are satisfied. In review mode, `S01 demo preview → S02 station and rate/contact → S03 each cylinder capacity/type/ID and requested kg, collection/return place/window → provider inspection and qualified fulfillment choice → S04 itemized refill plus round-trip transport quote/expiry → buyer approval/simulated payment → S05 collection and condition proof → station custody/inspection → measured quantity/receipt → authorized return → buyer receipt`. Station-managed authorized staff and separately approved QuickErrand gas-eligible partner are distinct options. Ordinary runner approval or gas interest never makes a runner eligible. Preferred/open partner modes list only qualified eligible partners when supported. If a cylinder is rejected, actual kg alters the price, collection fails, qualified transport disappears, return is delayed, or safety concern appears, stop the normal timeline and show approval/refund/support/incident handling as applicable. A revised charge is never silently captured.
+
+Home Laundry card says **Coming Soon**. Explicit future preview: `L01 provider list → L02 service/garment quantity and condition, instructions, pickup/return windows → L03 provider quote/simulated payment → sealed collection/item record → provider intake/cleaning → ready for return → separate return assignment and proof → buyer confirmation`. Collection and return may use different runners and earning/proof records. Damage, loss, and failed handover route to support. The preview cannot create a normal public booking.
+
+## Buyer: Orders, Wallet, Messages, and Profile
+
+Orders filters active/completed/cancelled/scheduled, then opens service-specific `B07` timeline. Cancellation dialog states stage, exact mock consequence, and refund destination/status. Before capture, void authorization; after capture, show pending refund until simulated provider confirmation; in-custody and started-work cases route to support rather than instant refund. Buyer Wallet shows original-method pending/completed/failed refund records separately from payment history. Proposed credits are visibly unavailable until approved; no top-up/transfer/cash-out. An eligible cancellation in scenario E updates order, finance, and wallet records together. Messages tie participant and order/inquiry context; failed sends preserve draft. Profile manages saved places and role access; denied location permission offers manual entry.
+
+## Runner journey
+
+`R01 buyer identity → runner application/verification → pending or rejected with reason/resubmit → approved R02 dashboard → online toggle → R03 eligible offers → R04 accept/decline → provisional wait if required → confirmed assigned-only details → R05 pickup/proof, progress, delivery PIN/exception → R06 earnings/tip/payout status → job history/review`. Runner can switch back to Buyer in Profile. Online state and location sharing are explicit and reversible. Automatic, preferred, and open offers identify type, fixed earnings, time window and expiry; accepting an expired/competing offer reports conflict, without duplicate ownership. No travel instruction before assignment confirmation. Before pickup, failed runner can trigger rematch; after custody, report incident and hand off through support. Wallet distinguishes pending earnings, available payable amounts, payout initiated/succeeded/failed/reversed, and tips. A payout request never claims bank deposit before simulated confirmation. Gas eligibility screen `R08` includes not eligible, qualification pending, authorized, and suspended/expired; only authorized active status receives gas offers.
+
+## Vendor journey
+
+`V01 register/verify → approved store scope → V02 dashboard → V03 receive/accept/reject/versioned change → wait for buyer approval and captured payment → prepare → ready → verify runner/buyer handover → V07 settlement/refund/dispute`. Restaurant catalog `V04` manages menu categories, required variants and add-ons; grocery catalog manages units, sizes, stock and structured `V05` inquiries/quotes. Vendor chooses operating hours/capacity and Open/Busy/Paused `V06`. Reject/timeout or changed price updates the buyer record and pauses checkout. Quote accepts are recorded as explicit buyer decisions with expiry. Gas-station variant manages rate/kg, cylinder inspection, actual weight/receipt and authorized team; safety rejection/incident stops fulfillment. Laundry variant is future-preview only and includes intake and return custody. Staff can only view assigned store records; access denial is explicit.
+
+## Super Admin journey
+
+`A01 Queue/KPIs → A02 order and dispatch detail → A03 people/provider approvals or A04 service/zone gates → A05 mock pricing/timeouts → A06 payment/refund/payout/settlement reconciliation → A07 support/dispute → A08 audit`. All data/actions are clearly simulated. The current Admin Pricing form edits fees, runner minimum and response timeouts for future mock quotes; accepted snapshots remain unchanged. Manual reassignment now asks for a reason, records an audit event, and blocks automatic reassignment after custody. The target contract still calls for effect preview and role permission checks on sensitive actions. Gas service activation UI explains evidence requirements and cannot portray a demo switch as real approval. Finance must keep authorization, capture, settlement, refund and payout as separate states; mismatches and uncertain provider responses require reconciliation.
+
+## Review scenarios and failure matrix
+
+| Scenario | Load and cross-role proof |
+|---|---|
+| A Restaurant Order | Buyer customizes MamaT Kitchen meal/add-ons → vendor accepts or revises → buyer approves and simulates payment → eligible runner accepts and delivers → buyer tips; buyer order, vendor order, runner job/wallet, admin record agree. |
+| B Grocery Custom Quote | Buyer asks for unlisted item → vendor sends expiring structured quote → buyer accepts/adds → cart/checkout; expiry/reprice branch reachable. |
+| C Custom Errand | Buyer schedules safe errand → fixed system fee → open/automatic/preferred assignment → runner accepts near valid window → proof/completion; no-runner/rejection branch reachable. |
+| D Gas Refill | Review-only station/cylinders/qualified fulfillment → provider confirms → buyer approves/pays → authorized collection, refill receipt, return; gate-off and runner-ineligible states reachable. |
+| E Refund & Wallet | Eligible cancellation → authorization void or captured refund pending/completed → original-method destination visible in buyer Wallet and admin Finance. |
+
+Every async mutation has pending, success, retryable failure, terminal/permission failure, and interrupted/offline paths. The action button prevents accidental duplicate clicks; on uncertain payment/assignment/reconciliation, the next action first refreshes shared authoritative **demo** state. All state controls must remain clearly development-only and must not imply a real service operation.

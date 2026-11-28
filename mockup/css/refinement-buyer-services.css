@@ -1,0 +1,650 @@
+/* Calm visual language for buyer utility/service views and account entry.
+   This layer intentionally does not affect Home, Food & Drinks, or other roles. */
+
+.role-buyer:is([data-view="package"], [data-view="errand"], [data-view="gas"], [data-view="laundry"], [data-view="wallet"], [data-view="messages"], [data-view="profile"], [data-view="notifications"]) .main {
+  width: min(100%, 1190px);
+  padding-top: clamp(28px, 4vw, 52px);
+}
+
+.role-buyer:is([data-view="package"], [data-view="errand"], [data-view="gas"], [data-view="laundry"], [data-view="wallet"], [data-view="messages"], [data-view="profile"], [data-view="notifications"]) .page {
+  color: #243247;
+}
+
+.role-buyer:is([data-view="package"], [data-view="errand"], [data-view="gas"], [data-view="laundry"], [data-view="wallet"], [data-view="messages"], [data-view="profile"], [data-view="notifications"]) .page-intro {
+  margin-bottom: clamp(24px, 3.4vw, 36px);
+}
+
+.role-buyer:is([data-view="package"], [data-view="errand"], [data-view="gas"], [data-view="laundry"], [data-view="wallet"], [data-view="messages"], [data-view="profile"], [data-view="notifications"]) .page-intro h1 {
+  margin-bottom: 9px;
+  font-size: clamp(1.85rem, 3vw, 2.55rem);
+  font-weight: 650;
+  letter-spacing: -.035em;
+  line-height: 1.2;
+}
+
+.role-buyer:is([data-view="package"], [data-view="errand"], [data-view="gas"], [data-view="laundry"], [data-view="wallet"], [data-view="messages"], [data-view="profile"], [data-view="notifications"]) .page-intro p:last-child {
+  max-width: 62ch;
+  margin-bottom: 0;
+  color: #68778a;
+  font-size: clamp(.93rem, 1.4vw, 1.03rem);
+  line-height: 1.6;
+}
+
+.role-buyer:is([data-view="package"], [data-view="errand"], [data-view="gas"], [data-view="laundry"], [data-view="wallet"], [data-view="messages"], [data-view="profile"], [data-view="notifications"]) .eyebrow {
+  margin-bottom: 11px;
+  color: #168347;
+  font-size: .74rem;
+  font-weight: 650;
+  letter-spacing: .075em;
+}
+
+.role-buyer:is([data-view="package"], [data-view="errand"], [data-view="gas"], [data-view="laundry"], [data-view="wallet"], [data-view="messages"], [data-view="profile"], [data-view="notifications"]) .back-link {
+  min-height: 40px;
+  margin-bottom: clamp(22px, 3vw, 35px);
+  padding: 7px 12px;
+  border: 1px solid #e3e9e6;
+  border-radius: 10px;
+  background: #fff;
+  color: #5c6d7d;
+  font-size: .88rem;
+  font-weight: 550;
+  box-shadow: 0 2px 7px rgb(32 52 41 / 3%);
+}
+
+.role-buyer:is([data-view="package"], [data-view="errand"], [data-view="gas"], [data-view="laundry"], [data-view="wallet"], [data-view="messages"], [data-view="profile"], [data-view="notifications"]) .back-link:hover {
+  border-color: #afcfb8;
+  color: #087842;
+}
+
+.role-buyer:is([data-view="package"], [data-view="errand"], [data-view="gas"], [data-view="laundry"], [data-view="wallet"], [data-view="messages"], [data-view="profile"], [data-view="notifications"]) :is(.card, .metric-card, .empty) {
+  border-color: #e6ebe8;
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 7px 24px rgb(31 60 44 / 4%);
+}
+
+.role-buyer:is([data-view="package"], [data-view="errand"], [data-view="gas"], [data-view="laundry"], [data-view="wallet"], [data-view="messages"], [data-view="profile"], [data-view="notifications"]) :is(.card h2, .section-heading h2, .empty h3) {
+  color: #243247;
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+  font-weight: 625;
+  letter-spacing: -.02em;
+}
+
+.role-buyer:is([data-view="package"], [data-view="errand"], [data-view="gas"], [data-view="laundry"], [data-view="wallet"], [data-view="messages"], [data-view="profile"], [data-view="notifications"]) :is(.card p, .empty p, .section-heading p) {
+  color: #68778a;
+  line-height: 1.58;
+}
+
+.role-buyer:is([data-view="package"], [data-view="errand"], [data-view="gas"], [data-view="laundry"], [data-view="wallet"], [data-view="messages"], [data-view="profile"], [data-view="notifications"]) :is(.button, .field, .pill) {
+  font-weight: 600;
+}
+
+.role-buyer:is([data-view="package"], [data-view="errand"], [data-view="gas"], [data-view="laundry"], [data-view="wallet"], [data-view="messages"], [data-view="profile"], [data-view="notifications"]) .button {
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.role-buyer:is([data-view="package"], [data-view="errand"], [data-view="gas"], [data-view="laundry"], [data-view="wallet"], [data-view="messages"], [data-view="profile"], [data-view="notifications"]) .button--secondary {
+  border-color: #d6e7d9;
+  background: #edf7ef;
+  color: #087d3d;
+}
+
+.role-buyer:is([data-view="package"], [data-view="errand"], [data-view="gas"], [data-view="laundry"], [data-view="wallet"], [data-view="messages"], [data-view="profile"], [data-view="notifications"]) .banner--soft {
+  border-color: #d7e9db;
+  background: #f0f8f2;
+  color: #315c40;
+}
+
+.role-buyer:is([data-view="package"], [data-view="errand"], [data-view="gas"], [data-view="laundry"], [data-view="wallet"], [data-view="messages"], [data-view="profile"], [data-view="notifications"]) .banner--warning {
+  border-color: #f0e2c5;
+  background: #fffaf0;
+  color: #6e5426;
+}
+
+/* Service forms retain all booking, eligibility, and scheduling controls. */
+.role-buyer:is([data-view="package"], [data-view="errand"], [data-view="gas"], [data-view="laundry"]) .service-form {
+  width: min(100%, 810px);
+  gap: 19px;
+  padding: clamp(22px, 3.5vw, 38px);
+}
+
+.role-buyer:is([data-view="package"], [data-view="errand"], [data-view="gas"], [data-view="laundry"]) .form-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.role-buyer:is([data-view="package"], [data-view="errand"], [data-view="gas"], [data-view="laundry"]) .field {
+  gap: 8px;
+  color: #334358;
+  font-size: .88rem;
+  font-weight: 600;
+}
+
+.role-buyer:is([data-view="package"], [data-view="errand"], [data-view="gas"], [data-view="laundry"]) :is(.input, .select, .textarea, .field input:not([type="checkbox"]):not([type="radio"]), .field select, .field textarea) {
+  min-height: 48px;
+  padding: 11px 13px;
+  border-color: #dce4df;
+  border-radius: 10px;
+  background: #fcfdfc;
+  font-size: .91rem;
+  font-weight: 400;
+}
+
+.role-buyer:is([data-view="package"], [data-view="errand"], [data-view="gas"], [data-view="laundry"]) :is(.textarea, .field textarea) {
+  min-height: 118px;
+}
+
+.role-buyer:is([data-view="package"], [data-view="errand"], [data-view="gas"], [data-view="laundry"]) .form-hint {
+  margin: -5px 0 1px;
+  color: #768597;
+  font-size: .82rem;
+  line-height: 1.55;
+}
+
+.role-buyer:is([data-view="package"], [data-view="errand"], [data-view="gas"], [data-view="laundry"]) .option-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+  margin: 0;
+  padding: 20px;
+  border: 1px solid #e2eae4;
+  border-radius: 13px;
+  background: #f9fcfa;
+}
+
+.role-buyer:is([data-view="package"], [data-view="errand"], [data-view="gas"], [data-view="laundry"]) .option-group legend {
+  padding: 0 7px;
+  color: #334358;
+  font-size: .91rem;
+  font-weight: 625;
+}
+
+.role-buyer:is([data-view="package"], [data-view="errand"], [data-view="gas"], [data-view="laundry"]) .check {
+  color: #556678;
+  font-size: .88rem;
+  line-height: 1.5;
+}
+
+.role-buyer:is([data-view="package"], [data-view="errand"], [data-view="gas"], [data-view="laundry"]) .service-form > .button[type="submit"] {
+  min-height: 48px;
+  margin-top: 2px;
+  padding-inline: 22px;
+}
+
+/* Wallet: distinguish balances, history and policy note without heavy gradients. */
+.role-buyer[data-view="wallet"] .metric-grid {
+  gap: 17px;
+}
+
+.role-buyer[data-view="wallet"] .metric-card {
+  min-height: 148px;
+  padding: clamp(20px, 2.5vw, 27px);
+  background: linear-gradient(155deg, #fff 55%, #f6fbf7);
+}
+
+.role-buyer[data-view="wallet"] .metric-card span {
+  color: #627386;
+  font-weight: 550;
+}
+
+.role-buyer[data-view="wallet"] .metric-card strong {
+  margin-top: 12px;
+  color: #173d28;
+  font-size: clamp(1.45rem, 2.3vw, 1.9rem);
+  font-weight: 650;
+}
+
+.role-buyer[data-view="wallet"] .metric-card small {
+  font-weight: 400;
+}
+
+.role-buyer[data-view="wallet"] .banner--soft {
+  margin-top: 20px;
+  padding: 18px 21px;
+}
+
+.role-buyer[data-view="wallet"] .transaction {
+  gap: 13px;
+}
+
+.role-buyer[data-view="wallet"] .transaction .row {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.role-buyer[data-view="wallet"] .transaction strong {
+  font-weight: 625;
+}
+
+.role-buyer[data-view="wallet"] .transaction small {
+  display: block;
+  margin-top: 6px;
+  color: #8190a0;
+}
+
+/* Conversations, account and notices share a quiet two-column treatment. */
+.role-buyer:is([data-view="messages"], [data-view="profile"]) .split {
+  gap: clamp(18px, 3vw, 28px);
+}
+
+.role-buyer[data-view="messages"] .message-card {
+  padding: clamp(20px, 2.5vw, 27px);
+}
+
+.role-buyer[data-view="messages"] .message-card > .row {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.role-buyer[data-view="messages"] .message-card > .row strong {
+  font-size: 1.05rem;
+  font-weight: 625;
+}
+
+.role-buyer[data-view="messages"] .quote-card {
+  padding: 17px;
+  border: 1px solid #dbeadd;
+  border-radius: 12px;
+  background: #f5faf6;
+}
+
+.role-buyer[data-view="profile"] .split > .card {
+  padding: clamp(22px, 3vw, 31px);
+}
+
+.role-buyer[data-view="profile"] .avatar--large {
+  width: 58px;
+  height: 58px;
+  font-size: 1.35rem;
+  font-weight: 650;
+}
+
+.role-buyer[data-view="profile"] .card h2 {
+  margin-bottom: 3px;
+}
+
+.role-buyer[data-view="profile"] .card h3 {
+  font-size: 1rem;
+  font-weight: 625;
+}
+
+.role-buyer[data-view="profile"] .select {
+  min-height: 47px;
+  border-color: #dce4df;
+  background: #fcfdfc;
+}
+
+.role-buyer[data-view="notifications"] .notification {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 19px 21px;
+}
+
+.role-buyer[data-view="notifications"] .notification > span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #ecf7ef;
+}
+
+.role-buyer[data-view="notifications"] .notification p {
+  margin-bottom: 5px;
+}
+
+.role-buyer[data-view="notifications"] .notification small {
+  color: #8795a4;
+}
+
+/* Login, sign-up and recovery are outside the role shell. Welcome is untouched. */
+.auth-layout {
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  min-height: 100dvh;
+  padding: clamp(28px, 5vw, 58px) 18px;
+  background: linear-gradient(155deg, #e1f2e4, #f4faf5 55%, #e9f5eb);
+}
+
+.auth-layout .auth-card {
+  width: min(100%, 475px);
+  padding: clamp(25px, 4vw, 40px);
+  border-color: #dfe9e2;
+  border-radius: 20px;
+  box-shadow: 0 14px 40px rgb(24 71 39 / 7%);
+}
+
+.auth-layout .welcome__mark {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 23px;
+  border-radius: 15px;
+  font-size: 1.16rem;
+  font-weight: 700;
+  box-shadow: 0 8px 18px rgb(0 130 54 / 12%);
+}
+
+.auth-layout .auth-card h1 {
+  margin-bottom: 9px;
+  color: #233247;
+  font-size: clamp(1.85rem, 3vw, 2.35rem);
+  font-weight: 650;
+}
+
+.auth-layout .auth-card > .muted {
+  margin-bottom: 24px;
+  color: #68778a;
+  font-size: .94rem;
+}
+
+.auth-layout .eyebrow {
+  color: #168347;
+  font-weight: 650;
+  letter-spacing: .075em;
+}
+
+.auth-layout .back-link {
+  margin-bottom: 24px;
+  color: #596e61;
+  font-size: .84rem;
+  font-weight: 550;
+}
+
+.auth-layout .field {
+  gap: 8px;
+  color: #334358;
+  font-size: .87rem;
+  font-weight: 600;
+}
+
+.auth-layout .field .input {
+  min-height: 49px;
+  border-color: #dce4df;
+  background: #fcfdfc;
+  font-weight: 400;
+}
+
+.auth-layout .button {
+  min-height: 48px;
+  border-radius: 10px;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.auth-layout .auth-card__links {
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+@media (max-width: 690px) {
+  .role-buyer:is([data-view="package"], [data-view="errand"], [data-view="gas"], [data-view="laundry"]) .form-grid,
+  .role-buyer:is([data-view="package"], [data-view="errand"], [data-view="gas"], [data-view="laundry"]) .option-group {
+    grid-template-columns: 1fr;
+  }
+
+  .role-buyer:is([data-view="package"], [data-view="errand"], [data-view="gas"], [data-view="laundry"], [data-view="wallet"], [data-view="messages"], [data-view="profile"], [data-view="notifications"]) .main {
+    padding-top: 24px;
+  }
+
+  .role-buyer:is([data-view="package"], [data-view="errand"], [data-view="gas"], [data-view="laundry"]) .service-form > .button[type="submit"] {
+    align-self: stretch;
+  }
+
+  .role-buyer[data-view="wallet"] .metric-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .role-buyer[data-view="wallet"] .metric-card {
+    min-height: 0;
+  }
+
+  .role-buyer[data-view="wallet"] .transaction.row {
+    flex-wrap: wrap;
+  }
+}
+
+/* Profile: a quiet account dashboard with the reference's clear grouping. */
+.role-buyer[data-view="profile"] .main {
+  width: min(100%, 1130px);
+  padding-top: clamp(26px, 3vw, 42px);
+}
+
+.profile-page {
+  display: grid;
+  gap: 22px;
+}
+
+.profile-page__top,
+.profile-page__identity,
+.profile-page__runner,
+.profile-page__row,
+.profile-page__foot {
+  display: flex;
+  align-items: center;
+}
+
+.profile-page__top {
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.profile-page__top .eyebrow { margin-bottom: 5px; }
+.profile-page__top h1 {
+  margin: 0;
+  color: #233247;
+  font-size: clamp(1.8rem, 2.7vw, 2.3rem);
+  font-weight: 640;
+}
+
+.profile-page__edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 15px;
+  border: 1px solid #cfe4d5;
+  border-radius: 10px;
+  background: #edf7ef;
+  color: #087d3d;
+  font-size: .88rem;
+  font-weight: 600;
+}
+.profile-page__edit:hover { background: #e2f3e6; }
+
+.profile-page__identity,
+.profile-page__runner,
+.profile-page__stats,
+.profile-page__group {
+  border: 1px solid #e5ebe7;
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 7px 24px rgb(31 60 44 / 4%);
+}
+
+.profile-page__identity {
+  gap: 20px;
+  min-height: 148px;
+  padding: clamp(22px, 3vw, 30px);
+}
+.profile-page__avatar {
+  display: grid;
+  flex: 0 0 72px;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #389f51;
+  color: #fff;
+  font-size: 1.65rem;
+  font-weight: 600;
+}
+.profile-page__identity-copy { min-width: 0; flex: 1; }
+.profile-page__identity-copy h2 {
+  margin: 0 0 4px;
+  color: #233247;
+  font-size: 1.18rem;
+  font-weight: 640;
+}
+.profile-page__identity-copy p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 0;
+  color: #68778a;
+  font-size: .86rem;
+  overflow-wrap: anywhere;
+}
+.profile-page__identity-copy p svg { flex: 0 0 auto; }
+.profile-page__badges { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+.profile-page__badges span {
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: #eef7ef;
+  color: #168347;
+  font-size: .71rem;
+  font-weight: 600;
+}
+.profile-page__badges span + span { background: #f2f5f4; color: #68778a; }
+
+.profile-page__runner {
+  gap: 17px;
+  padding: 19px 22px;
+  border-color: #dcebdd;
+  background: #f7fbf7;
+}
+.profile-page__runner-icon,
+.profile-page__row-icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  color: #168347;
+}
+.profile-page__runner-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #e0f3e5;
+}
+.profile-page__runner > div { flex: 1; min-width: 0; }
+.profile-page__runner h2 { margin: 0 0 3px; font-size: 1rem; font-weight: 630; }
+.profile-page__runner p { max-width: 65ch; margin: 0; color: #68778a; font-size: .83rem; line-height: 1.5; }
+.profile-page__runner .button { flex: 0 0 auto; }
+
+.profile-page__stats { display: grid; grid-template-columns: repeat(3, 1fr); padding: 18px 4px; }
+.profile-page__stats > div {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 6px 10px;
+  text-align: center;
+}
+.profile-page__stats > div + div { border-left: 1px solid #edf0ed; }
+.profile-page__stats span { color: #32a45b; line-height: 0; }
+.profile-page__stats strong { color: #26384b; font-size: 1.1rem; font-weight: 640; }
+.profile-page__stats small { color: #748093; font-size: .77rem; }
+
+.profile-page__sections { display: grid; gap: 17px; }
+.profile-page__group { overflow: hidden; }
+.profile-page__group h2 {
+  margin: 0;
+  padding: 14px 21px;
+  border-bottom: 1px solid #edf0ed;
+  background: #fbfcfb;
+  color: #3a4a5a;
+  font-size: .84rem;
+  font-weight: 650;
+}
+.profile-page__row {
+  width: 100%;
+  gap: 14px;
+  min-height: 64px;
+  padding: 11px 21px;
+  border: 0;
+  background: #fff;
+  color: #243247;
+  text-align: left;
+}
+.profile-page__row + .profile-page__row { border-top: 1px solid #f0f2f0; }
+button.profile-page__row:hover { background: #f8fbf9; }
+.profile-page__row-icon { width: 32px; height: 32px; border-radius: 9px; background: #f0f7f1; }
+.profile-page__row-icon svg { width: 18px; height: 18px; }
+.profile-page__row-copy { display: grid; flex: 1; min-width: 0; gap: 2px; }
+.profile-page__row-copy strong { color: #314156; font-size: .88rem; font-weight: 590; }
+.profile-page__row-copy small { color: #7a8798; font-size: .76rem; line-height: 1.4; }
+.profile-page__row-chevron { display: grid; color: #9ca8b5; }
+.profile-page__row--field select {
+  max-width: 240px;
+  min-height: 44px;
+  padding: 7px 10px;
+  border: 1px solid #dce7df;
+  border-radius: 8px;
+  background: #fcfdfc;
+  color: #405167;
+  font-size: .8rem;
+}
+.profile-page__foot { justify-content: space-between; gap: 12px; padding: 3px 0 12px; }
+.profile-page__foot .button { min-height: 44px; }
+.profile-page__foot .button--ghost { color: #a74849; border-color: #edd9d9; background: #fff; }
+
+@media (max-width: 690px) {
+  .profile-page { gap: 17px; }
+  .profile-page__identity { align-items: flex-start; flex-wrap: wrap; gap: 14px; min-height: 0; padding: 20px; }
+  .profile-page__avatar { flex-basis: 56px; width: 56px; height: 56px; font-size: 1.35rem; }
+  .profile-page__identity > .button { width: 100%; }
+  .profile-page__runner { flex-wrap: wrap; gap: 12px; padding: 17px; }
+  .profile-page__runner .button { width: 100%; }
+  .profile-page__stats { padding: 14px 0; }
+  .profile-page__stats > div { padding-inline: 3px; }
+  .profile-page__stats small { font-size: .67rem; }
+  .profile-page__row { padding-inline: 15px; }
+  .profile-page__row--field { flex-wrap: wrap; }
+  .profile-page__row--field select { width: 100%; max-width: none; margin-left: 46px; }
+}
+
+
+/* Quick food category chips */
+.food-page__cuisine-tags {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 3px 0 14px;
+  margin-bottom: 4px;
+  scrollbar-width: none;
+}
+.food-page__cuisine-tags::-webkit-scrollbar {
+  display: none;
+}
+.food-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: 1px solid #dce4de;
+  border-radius: 22px;
+  background: #fff;
+  color: #3b4d61;
+  font-size: .84rem;
+  font-weight: 550;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .03);
+  transition: all .15s ease;
+}
+.food-tag:hover {
+  border-color: #9eccad;
+  background: #f4fbf6;
+  color: #168347;
+}
+.food-tag.is-active {
+  border-color: #168347;
+  background: #edf7ef;
+  color: #168347;
+  font-weight: 620;
+  box-shadow: 0 2px 8px rgba(22, 131, 71, .12);
+}

@@ -1,0 +1,51 @@
+/* Buyer order management review page. */
+.buyer-orders { max-width: 1220px; margin-inline: auto; color: #273b4c; }
+.buyer-orders__header { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; margin-bottom: 22px; }
+.buyer-orders__header .eyebrow { margin: 0 0 7px; color: #168b4a; font-size: .7rem; font-weight: 650; letter-spacing: .08em; }
+.buyer-orders__header h1 { margin: 0 0 5px; font-size: clamp(1.65rem, 2.4vw, 2.05rem); font-weight: 630; letter-spacing: -.035em; }
+.buyer-orders__header p:last-child { margin: 0; color: #8191a0; font-size: .88rem; }
+.buyer-orders__header > .button { background: #fff; border-color: #e1e9e4; color: #47745a; font-size: .78rem; }
+.buyer-orders__toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 15px; }
+.buyer-orders__tabs { display: flex; flex-wrap: wrap; gap: 5px; padding: 4px; border: 1px solid #e3ebe5; border-radius: 11px; background: #f7faf8; }
+.buyer-orders__tabs button { display: inline-flex; align-items: center; gap: 7px; min-height: 35px; padding: 6px 12px; border: 0; border-radius: 8px; background: transparent; color: #708391; font: inherit; font-size: .78rem; cursor: pointer; }
+.buyer-orders__tabs button.is-active { background: #e7f4eb; color: #16864b; font-weight: 650; }
+.buyer-orders__tabs button span { color: #8ca09a; font-size: .7rem; }
+.buyer-orders__service select { min-height: 43px; padding: 8px 35px 8px 12px; border: 1px solid #dfe8e3; border-radius: 9px; background: #fff; color: #496074; font: inherit; font-size: .8rem; }
+.buyer-orders__list { display: grid; gap: 11px; }
+.buyer-order-card { display: grid; grid-template-columns: 43px minmax(0, 1fr); gap: 13px; padding: 17px 19px; border: 1px solid #e2eae6; border-radius: 12px; background: #fff; box-shadow: 0 6px 20px rgb(20 69 37 / 3%); }
+.buyer-order-card__icon { display: grid; place-items: center; width: 43px; height: 43px; border-radius: 10px; background: #eaf7ed; color: #169052; }
+.buyer-order-card__main { min-width: 0; }
+.buyer-order-card__top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 6px 12px; }
+.buyer-order-card__top h2 { margin: 0; color: #2b3f50; font-size: .95rem; font-weight: 640; }
+.buyer-order-card__top p { margin: 3px 0 0; color: #8292a0; font-size: .76rem; }
+.buyer-order-card__meta { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 15px; margin-top: 9px; color: #82929e; font-size: .73rem; }
+.buyer-order-card__meta strong { color: #3d5261; font-weight: 620; }
+.buyer-order-card__progress, .buyer-order-card__refund { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin: 11px 0 0; color: #678579; font-size: .78rem; line-height: 1.5; }
+.buyer-order-card__refund { color: #8c7550; }
+.buyer-order-card__refund .button { padding: 0 3px; min-height: auto; font-size: inherit; }
+.buyer-order-card__actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #eef2ef; }
+.buyer-order-card__actions .button { min-height: 34px; padding: 6px 11px; border-radius: 8px; font-size: .75rem; font-weight: 600; }
+.buyer-order-card__actions .button--ghost { color: #667f70; }
+.buyer-orders__empty { display: grid; justify-items: center; gap: 7px; padding: 33px 18px; border: 1px dashed #d9e8dd; border-radius: 12px; background: #fbfdfb; text-align: center; color: #169052; }
+.buyer-orders__empty h2 { margin: 0; color: #344a59; font-size: .98rem; font-weight: 640; }
+.buyer-orders__empty p { margin: 0 0 5px; color: #8796a1; font-size: .8rem; }
+.buyer-orders__empty .button { min-height: 34px; font-size: .76rem; }
+.buyer-orders__note { margin-top: 14px; color: #9aa7ab; font-size: .7rem; }
+.buyer-orders :is(button, select):focus-visible { outline: 2px solid #168b4a; outline-offset: 2px; }
+@media (min-width: 1050px) {
+  .buyer-orders__list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+  .buyer-order-card { min-height: 178px; }
+  .buyer-orders__empty { grid-column: 1 / -1; }
+}
+@media (max-width: 700px) {
+  .buyer-orders__toolbar { align-items: stretch; }
+  .buyer-orders__tabs { width: 100%; overflow-x: auto; flex-wrap: nowrap; }
+  .buyer-orders__tabs button { flex: 0 0 auto; }
+  .buyer-orders__service, .buyer-orders__service select { width: 100%; }
+}
+@media (max-width: 480px) {
+  .buyer-order-card { grid-template-columns: 37px minmax(0, 1fr); gap: 10px; padding: 14px; }
+  .buyer-order-card__icon { width: 37px; height: 37px; }
+  .buyer-order-card__top .pill { margin-top: 4px; }
+  .buyer-order-card__actions .button { flex: 1 1 auto; }
+}

@@ -1,0 +1,1844 @@
+/* Calm workspace treatment for runner, vendor, and operations views only. */
+.app-shell:is(.role-runner, .role-vendor, .role-admin) {
+  background: #f7faf8;
+  color: #233246;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .topbar {
+  min-height: 72px;
+  background: #fff;
+  border-bottom-color: #e7ede9;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .topbar__context {
+  color: #687a77;
+  font-size: .88rem;
+  font-weight: 450;
+  letter-spacing: .01em;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .brand {
+  color: #1f3041;
+  font-weight: 700;
+  letter-spacing: -.045em;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .main {
+  min-width: 0;
+  padding-top: clamp(28px, 3vw, 42px);
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .page {
+  min-width: 0;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .page-intro {
+  margin-bottom: 27px;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .page-intro .eyebrow {
+  margin-bottom: 9px;
+  color: #11844c;
+  font-size: .7rem;
+  font-weight: 650;
+  letter-spacing: .085em;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .page-intro h1 {
+  margin-bottom: 7px;
+  color: #233246;
+  font-size: clamp(1.8rem, 2.45vw, 2.45rem);
+  font-weight: 650;
+  letter-spacing: -.04em;
+  line-height: 1.17;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .page-intro > p:last-child {
+  max-width: 68ch;
+  color: #718092;
+  font-size: .97rem;
+  line-height: 1.55;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .section {
+  margin-top: 34px;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .section-heading {
+  margin-bottom: 17px;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .section-heading :is(h2, h3),
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .card h2 {
+  color: #26364a;
+  font-size: clamp(1.14rem, 1.65vw, 1.38rem);
+  font-weight: 630;
+  letter-spacing: -.027em;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .section-heading p,
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .card p {
+  color: #68798a;
+  font-size: .91rem;
+  line-height: 1.55;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) :is(.card, .metric-card, .product-card) {
+  border: 1px solid #e5ece8;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 26px rgb(26 58 45 / 4%);
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .card {
+  padding: clamp(19px, 2.2vw, 26px);
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .card-grid,
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .metric-grid {
+  gap: 17px;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .metric-grid {
+  margin: 24px 0 30px;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .metric-card {
+  min-height: 126px;
+  padding: 23px;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .metric-card span {
+  display: block;
+  color: #657587;
+  font-size: .83rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .metric-card strong {
+  margin-top: 15px;
+  color: #233246;
+  font-size: clamp(1.45rem, 2vw, 1.85rem);
+  font-weight: 650;
+  line-height: 1.17;
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .card strong {
+  color: #29394b;
+  font-weight: 630;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .card .row {
+  flex-wrap: wrap;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .job-card,
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .message-card,
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .transaction {
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .job-card:hover,
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .message-card:hover {
+  border-color: #c6decf;
+  box-shadow: 0 11px 28px rgb(26 58 45 / 6%);
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .job-card > .row:first-child {
+  gap: 10px 14px;
+  justify-content: space-between;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .job-card > p {
+  margin: 7px 0;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .job-card > .row:last-child {
+  gap: 12px;
+  margin-top: 17px;
+  padding-top: 15px;
+  border-top: 1px solid #edf1ee;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .job-card > .row:last-child > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .workspace-picker {
+  max-width: 560px;
+  margin-bottom: 23px;
+  background: #fafdface;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .workspace-picker .form-hint {
+  margin: 8px 0 0;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .field {
+  font-size: .86rem;
+  font-weight: 570;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) :is(.input, .select, .textarea, .field input:not([type="checkbox"]):not([type="radio"]), .field select, .field textarea) {
+  border-color: #d9e2dd;
+  border-radius: 10px;
+  box-shadow: none;
+  font-weight: 450;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) :is(.input, .select, .textarea, .field input:not([type="checkbox"]):not([type="radio"]), .field select, .field textarea):focus {
+  border-color: #11844c;
+  box-shadow: 0 0 0 3px rgb(17 132 76 / 11%);
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .button {
+  min-height: 42px;
+  border-radius: 10px;
+  font-size: .87rem;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .button:hover:not(:disabled):not([aria-disabled="true"]) {
+  box-shadow: 0 5px 13px rgb(0 109 53 / 10%);
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .button--secondary {
+  border-color: #c9e5d2;
+  background: #edf8f0;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .button--ghost {
+  border-color: #e0e7e2;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) :is(.pill, .badge, .status) {
+  font-size: .73rem;
+  font-weight: 590;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .empty {
+  border-color: #d9e8dd;
+  border-radius: 16px;
+  background: #fbfdfb;
+  box-shadow: none;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .banner:not(.banner--warning) {
+  border-color: #c9e8d1;
+  background: #eaf7ee;
+  color: #245640;
+  box-shadow: none;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .banner--active {
+  margin-top: 18px;
+  border-radius: 15px;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .banner--active p {
+  margin: 5px 0 0;
+  color: #46705a;
+  font-size: .87rem;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .order-card {
+  border-color: #e5ece8;
+  box-shadow: 0 8px 26px rgb(26 58 45 / 4%);
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .order-card:hover {
+  border-color: #b8dbc4;
+  box-shadow: 0 10px 27px rgb(26 58 45 / 6%);
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .transaction {
+  gap: 12px 18px;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .transaction small {
+  font-size: .78rem;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .product-card {
+  grid-template-columns: 58px minmax(0, 1fr);
+  align-items: start;
+  gap: 15px;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .product-card__emoji {
+  width: 58px;
+  height: 58px;
+  background: #edf7ef;
+  font-size: 1.5rem;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .sidebar {
+  background: #fbfdfb;
+  border-right-color: #e7eee9;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .sidebar .nav-link {
+  color: #607186;
+  font-size: .89rem;
+  font-weight: 550;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .sidebar .nav-link:hover {
+  background: #eef8f1;
+  color: #127c46;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .sidebar .nav-link.is-active,
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .sidebar .nav-link[aria-current="page"] {
+  background: #e5f5e9;
+  color: #09773d;
+  font-weight: 620;
+}
+
+.app-shell:is(.role-runner, .role-vendor, .role-admin) .sidebar__foot {
+  color: #829086;
+  font-weight: 450;
+}
+
+@media (min-width: 900px) {
+  .app-shell:is(.role-runner, .role-vendor, .role-admin) {
+    grid-template-columns: 224px minmax(0, 1fr);
+  }
+
+  .app-shell:is(.role-runner, .role-vendor, .role-admin) .main {
+    max-width: 1250px;
+    padding: 38px clamp(26px, 3.4vw, 49px) 70px;
+  }
+
+  .app-shell:is(.role-runner, .role-vendor, .role-admin) .sidebar {
+    padding: 24px 12px;
+  }
+}
+
+@media (max-width: 899px) {
+  .app-shell:is(.role-vendor, .role-admin) .sidebar {
+    background: #fff;
+    border-right: 0;
+    border-bottom: 1px solid #e7eee9;
+  }
+
+  .app-shell:is(.role-vendor, .role-admin) .sidebar nav {
+    gap: 5px;
+    scrollbar-width: thin;
+  }
+
+  .app-shell:is(.role-vendor, .role-admin) .sidebar .nav-link {
+    width: auto;
+    min-height: 42px;
+    padding: 9px 13px;
+    border-radius: 9px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 639px) {
+  .app-shell:is(.role-runner, .role-vendor, .role-admin) .main {
+    padding-top: 25px;
+  }
+
+  .app-shell:is(.role-runner, .role-vendor, .role-admin) .page-intro {
+    margin-bottom: 22px;
+  }
+
+  .app-shell:is(.role-runner, .role-vendor, .role-admin) .page-intro h1 {
+    font-size: clamp(1.65rem, 7vw, 1.95rem);
+  }
+
+  .app-shell:is(.role-runner, .role-vendor, .role-admin) .metric-grid {
+    gap: 10px;
+    margin: 18px 0 25px;
+  }
+
+  .app-shell:is(.role-runner, .role-vendor, .role-admin) .metric-card {
+    min-height: 112px;
+    padding: 16px;
+  }
+
+  .app-shell:is(.role-runner, .role-vendor, .role-admin) .metric-card strong {
+    margin-top: 12px;
+    font-size: 1.45rem;
+  }
+
+  .app-shell:is(.role-runner, .role-vendor, .role-admin) .card {
+    padding: 18px;
+  }
+
+  .app-shell:is(.role-runner, .role-vendor, .role-admin) .job-card > .row:last-child {
+    align-items: flex-start;
+  }
+
+  .app-shell:is(.role-runner, .role-vendor, .role-admin) .job-card > .row:last-child > div {
+    width: 100%;
+  }
+}
+
+/* Runner navigation follows the buyer pattern: top on desktop, bottom on mobile. */
+.role-runner .topbar__nav { gap: 2px; margin-left: auto; }
+.role-runner .topbar__nav .nav-link {
+  gap: 7px;
+  padding: 9px 11px;
+  color: #344158;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.role-runner .topbar__nav .nav-link.is-active { background: #e1f7e9; color: #008941; }
+.role-runner .topbar__nav .nav-link[data-nav="profile"] { display: none; }
+.role-runner .topbar__tools { margin-left: 8px; }
+.role-runner .home-profile { min-height: 44px; }
+.role-runner .home-profile__initial {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #389f51;
+  color: #fff;
+  font-size: .98rem;
+  font-weight: 600;
+}
+.role-runner[data-view="profile"] { background: var(--color-canvas); }
+.role-runner[data-view="profile"] .main { width: min(100%, 1130px); }
+.role-runner .profile-page__persona { margin-top: 10px; color: #7c8998; font-size: .76rem; }
+.role-runner .profile-page__row-extra {
+  flex: 0 0 auto;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: #eff7f1;
+  color: #168347;
+  font-size: .71rem;
+  font-weight: 600;
+}
+
+@media (min-width: 900px) {
+  .app-shell.role-runner { display: flex; flex-direction: column; }
+  .role-runner .topbar { padding: 9px clamp(15px, 3.5vw, 55px); }
+  .role-runner .topbar__inner { width: min(100%, 1370px); gap: clamp(14px, 2vw, 32px); }
+  .role-runner .sidebar { display: none; }
+  .role-runner .main { width: min(100%, 1190px); margin-inline: auto; }
+}
+
+@media (max-width: 899px) {
+  .role-runner .topbar__nav,
+  .role-runner .topbar__tools { display: none; }
+}
+
+@media (max-width: 690px) {
+  .role-runner .profile-page__row-extra { display: none; }
+}
+
+@media (max-width: 370px) {
+  .app-shell:is(.role-runner, .role-vendor, .role-admin) .metric-card {
+    padding: 13px;
+  }
+
+  .app-shell:is(.role-runner, .role-vendor, .role-admin) .metric-card strong {
+    font-size: 1.28rem;
+  }
+
+  .app-shell:is(.role-runner, .role-vendor, .role-admin) .product-card {
+    grid-template-columns: 46px minmax(0, 1fr);
+  }
+
+  .app-shell:is(.role-runner, .role-vendor, .role-admin) .product-card__emoji {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+/* ==========================================================================
+   QuickErrand Runner Dashboard Refinements
+   Calm, lightweight, modern, functional workspace styling
+   ========================================================================== */
+
+.runner-dashboard {
+  max-width: 1080px;
+  margin-inline: auto;
+}
+
+/* Compact Availability Section */
+.runner-availability {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  background: #ffffff;
+  border: 1px solid #e2ece6;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgb(26 58 45 / 3%);
+  margin-bottom: 20px;
+}
+
+.runner-availability--online {
+  border-left: 4px solid #16a34a;
+}
+
+.runner-availability--offline {
+  border-left: 4px solid #94a3b8;
+  background: #fbfcfc;
+}
+
+.runner-availability__status {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.status-indicator {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-indicator--online {
+  background: #e8f7ee;
+}
+
+.status-indicator--online .status-indicator__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.22);
+}
+
+.status-indicator--offline {
+  background: #f1f5f9;
+}
+
+.status-indicator--offline .status-indicator__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+
+.runner-availability__headline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.runner-availability__headline strong {
+  font-size: 0.98rem;
+  font-weight: 650;
+  color: #1e293b;
+}
+
+.runner-availability__subtext {
+  margin: 3px 0 0;
+  font-size: 0.84rem;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.badge--standard {
+  background: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+.badge--gas {
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+
+.badge--preferred {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+/* 4-Metric Responsive Grid */
+.metric-grid--4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0 28px;
+}
+
+.metric-grid--4 .metric-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 112px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1px solid #e3ede7;
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgb(26 58 45 / 3%);
+}
+
+.metric-card__label {
+  font-size: 0.82rem;
+  font-weight: 550;
+  color: #64748b;
+  line-height: 1.3;
+}
+
+.metric-card__value {
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  font-weight: 700;
+  color: #1e293b;
+  margin: 6px 0 2px;
+  line-height: 1.2;
+}
+
+.metric-card__hint {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: #94a3b8;
+}
+
+/* Notice / Verification Banner */
+.runner-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.runner-notice--warning {
+  background: #fffbeb;
+  border: 1px solid #fef3c7;
+  color: #92400e;
+}
+
+.runner-notice__icon {
+  margin-top: 1px;
+  flex-shrink: 0;
+  color: #d97706;
+}
+
+.runner-notice__body {
+  flex: 1;
+}
+
+.runner-notice__body strong {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 650;
+  margin-bottom: 3px;
+  color: #92400e;
+}
+
+.runner-notice__body p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #78350f;
+}
+
+/* Runner Sections */
+.runner-section {
+  margin-top: 28px;
+}
+
+/* Active Delivery Card */
+.active-delivery-card {
+  border: 1px solid #d1fae5;
+  background: linear-gradient(180deg, #ffffff 0%, #f7fdf9 100%);
+  border-radius: 16px;
+  padding: 20px 22px;
+  box-shadow: 0 6px 24px rgb(22 163, 74 / 6%);
+  margin-bottom: 16px;
+}
+
+.active-delivery-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.active-delivery-card__title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.active-delivery-card__title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 650;
+  color: #1a2a3a;
+  letter-spacing: -0.015em;
+}
+
+.status-pill--active {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: #e1f7e9;
+  color: #0d783d;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Service Pills */
+.service-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.71rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  width: fit-content;
+}
+
+.service-pill--food {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.service-pill--grocery {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.service-pill--package {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.service-pill--errand {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.service-pill--gas {
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+/* Route visualization */
+.active-delivery-card__route {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  background: #ffffff;
+  border: 1px solid #e6f0ea;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+
+.route-point {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.route-point__marker {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.route-point--pickup .route-point__marker {
+  background: #16a34a;
+  box-shadow: 0 0 0 3px #dcfce7;
+}
+
+.route-point--dropoff .route-point__marker {
+  background: #2563eb;
+  box-shadow: 0 0 0 3px #dbeafe;
+}
+
+.route-point__details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.route-point__label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #8392a5;
+}
+
+.route-point__address {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.route-connector {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 4px;
+  padding-left: 17px;
+  border-left: 2px dashed #cbd5e1;
+  min-height: 20px;
+}
+
+.route-connector__dist {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #64748b;
+  background: #f8fafc;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid #e2e8f0;
+}
+
+.active-delivery-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.active-delivery-card__earning {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.earning-label {
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+.earning-amount {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.earning-tip {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #16a34a;
+  background: #dcfce7;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* Available Nearby Job Card */
+.available-job-card {
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1px solid #e5ece8;
+  background: #ffffff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  margin-bottom: 12px;
+}
+
+.available-job-card:hover {
+  border-color: #c7ded2;
+  box-shadow: 0 4px 16px rgb(26 58 45 / 5%);
+}
+
+.available-job-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.available-job-card__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.distance-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.74rem;
+  color: #64748b;
+  background: #f1f5f9;
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+
+.available-job-card__time {
+  font-size: 0.76rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.available-job-card__title {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  font-weight: 650;
+  color: #1e293b;
+}
+
+.available-job-card__locations {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid #edf2f7;
+}
+
+.location-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: #475569;
+}
+
+.location-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.location-dot--pickup {
+  background: #16a34a;
+}
+
+.location-dot--dropoff {
+  background: #3b82f6;
+}
+
+.location-text strong {
+  color: #1e293b;
+  font-weight: 600;
+}
+
+.available-job-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.available-job-card__earning {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.available-job-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.button--small {
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  min-height: 34px;
+}
+
+/* Scheduled Job Card */
+.scheduled-job-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1px solid #e6ecf2;
+  background: #fcfdfe;
+  margin-bottom: 10px;
+}
+
+.scheduled-job-card__time {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.scheduled-job-card__calendar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.scheduled-job-card__time strong {
+  display: block;
+  font-size: 0.86rem;
+  color: #1e293b;
+}
+
+.scheduled-job-card__time small {
+  color: #64748b;
+  font-size: 0.74rem;
+}
+
+.scheduled-job-card__body h4 {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.scheduled-job-card__body p {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+.scheduled-job-card__earning {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.scheduled-job-card__earning strong {
+  font-size: 0.98rem;
+  color: #0f172a;
+}
+
+/* Empty State */
+.runner-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 36px 20px;
+  border: 1px dashed #cbd5e1;
+  background: #fafbfc;
+  border-radius: 14px;
+}
+
+.runner-empty-state__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #64748b;
+  margin-bottom: 14px;
+}
+
+.runner-empty-state h3 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.runner-empty-state p {
+  margin: 0 0 16px;
+  font-size: 0.86rem;
+  color: #64748b;
+  max-width: 40ch;
+  line-height: 1.45;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .metric-grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (max-width: 680px) {
+  .runner-availability {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .runner-availability__action button {
+    width: 100%;
+  }
+
+  .active-delivery-card__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .available-job-card__footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .available-job-card__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .available-job-card__actions button:last-child {
+    grid-column: span 2;
+  }
+
+  .scheduled-job-card {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .scheduled-job-card__earning {
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 400px) {
+  .metric-grid--4 {
+    gap: 8px;
+  }
+
+  .metric-grid--4 .metric-card {
+    padding: 13px;
+    min-height: 98px;
+  }
+
+  .metric-card__value {
+    font-size: 1.25rem;
+  }
+}
+
+
+
+/* ==========================================================================
+   Runner Profile & Account Management Workspaces
+   ========================================================================== */
+.runner-profile-page {
+  gap: 20px;
+}
+
+.runner-profile__sub {
+  margin: 4px 0 0;
+  font-size: .86rem;
+  color: #68778a;
+}
+
+.runner-profile__identity-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 120px;
+  padding: clamp(18px, 2.5vw, 26px);
+  border: 1px solid #e5ebe7;
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 4px 20px rgb(31 60 44 / 3%);
+}
+
+.profile-page__avatar-wrap {
+  position: relative;
+  flex: 0 0 76px;
+  width: 76px;
+  height: 76px;
+}
+
+.profile-page__avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2.5px solid #d4ebdc;
+  background: #eef7ef;
+}
+
+.profile-page__camera-btn {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1.5px solid #d4ded7;
+  border-radius: 50%;
+  background: #fff;
+  color: #233247;
+  font-size: .75rem;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, .08);
+  transition: transform .15s, background .15s;
+}
+
+.profile-page__camera-btn:hover {
+  transform: scale(1.08);
+  background: #f4fbf5;
+}
+
+.runner-profile__name-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.runner-profile__name-row h2 {
+  margin: 0;
+  color: #233247;
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+
+.profile-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: .72rem;
+  font-weight: 600;
+}
+
+.profile-badge--verified {
+  background: #eef7ef;
+  color: #168347;
+  border: 1px solid #d2ebd9;
+}
+
+.profile-badge--pending {
+  background: #fffbeb;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+
+.profile-badge--rejected {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.runner-profile__location {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 2px;
+  color: #68778a;
+  font-size: .84rem;
+}
+
+.runner-profile__location svg {
+  color: #168347;
+  flex: 0 0 auto;
+}
+
+.runner-profile__bio {
+  margin: 4px 0 0;
+  color: #546375;
+  font-size: .84rem;
+  line-height: 1.4;
+}
+
+.runner-profile__edit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 6px 15px;
+  border: 1px solid #cfe4d5;
+  border-radius: 24px;
+  background: #edf7ef;
+  color: #087d3d;
+  font-size: .84rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .15s;
+}
+
+.runner-profile__edit-btn:hover {
+  background: #e1f3e5;
+}
+
+/* Runner Availability Card */
+.runner-profile__availability-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 24px;
+  border: 1px solid #dcebde;
+  border-radius: 17px;
+  background: #f7fbf8;
+  box-shadow: 0 4px 18px rgb(31 60 44 / 3%);
+}
+
+.runner-profile__avail-icon-wrap {
+  display: grid;
+  place-items: center;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  background: #e0f3e5;
+  color: #168347;
+}
+
+.runner-profile__avail-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.runner-profile__avail-status--online {
+  margin: 0 0 2px;
+  color: #168347;
+  font-size: 1.05rem;
+  font-weight: 640;
+}
+
+.runner-profile__avail-status--offline {
+  margin: 0 0 2px;
+  color: #546375;
+  font-size: 1.05rem;
+  font-weight: 640;
+}
+
+.runner-profile__avail-text p {
+  margin: 0;
+  color: #68778a;
+  font-size: .83rem;
+  line-height: 1.4;
+}
+
+.runner-profile__avail-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 0 0 auto;
+}
+
+/* Switch toggle */
+.switch-toggle {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 25px;
+  cursor: pointer;
+}
+
+.switch-toggle input {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+
+.switch-toggle__knob {
+  position: absolute;
+  inset: 0;
+  border-radius: 25px;
+  background: #cbd5e1;
+  transition: background .2s;
+}
+
+.switch-toggle__knob::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  bottom: 3px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .22);
+  transition: transform .2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.switch-toggle input:checked + .switch-toggle__knob {
+  background: #168347;
+}
+
+.switch-toggle input:checked + .switch-toggle__knob::before {
+  transform: translateX(21px);
+}
+
+.runner-profile__avail-btn {
+  min-height: 38px;
+  padding: 6px 14px;
+  border-radius: 9px;
+  font-size: .83rem;
+  font-weight: 600;
+}
+
+/* 4-Metric Stats Grid */
+.runner-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.runner-stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 3px;
+  padding: 16px 12px;
+  border: 1px solid #e5ebe7;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgb(31 60 44 / 3%);
+}
+
+.runner-stat-card__icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin-bottom: 3px;
+}
+
+.runner-stat-card__icon--wallet {
+  background: #eaf6ed;
+  color: #168347;
+}
+
+.runner-stat-card__icon--package {
+  background: #edf4fc;
+  color: #2563eb;
+}
+
+.runner-stat-card__icon--clock {
+  background: #fef5e8;
+  color: #d97706;
+}
+
+.runner-stat-card__icon--check {
+  background: #f4edf9;
+  color: #9333ea;
+}
+
+.runner-stat-card__val {
+  color: #233247;
+  font-size: 1.18rem;
+  font-weight: 650;
+}
+
+.runner-stat-card__label {
+  color: #68778a;
+  font-size: .75rem;
+  font-weight: 500;
+}
+
+/* Profile Section Card Groups */
+.profile-page__group-head {
+  padding: 13px 21px 11px;
+  border-bottom: 1px solid #edf0ed;
+  background: #fbfcfb;
+}
+
+.profile-page__group-head h2 {
+  margin: 0;
+  color: #233247;
+  font-size: .92rem;
+  font-weight: 650;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.profile-page__group-head p {
+  margin: 2px 0 0;
+  color: #7a8798;
+  font-size: .75rem;
+}
+
+.profile-page__row-icon--gas {
+  background: #fef3e7;
+  color: #d97706;
+}
+
+.profile-page__row-icon--bank {
+  background: #edf4fc;
+  color: #2563eb;
+}
+
+.profile-page__row-icon--alert {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.profile-page__row-extra--warning {
+  background: #fffbeb !important;
+  color: #b45309 !important;
+}
+
+.profile-page__row-extra--danger {
+  background: #fef2f2 !important;
+  color: #b91c1c !important;
+}
+
+/* Modal Enhancements */
+.modal__icon-badge {
+  display: grid;
+  place-items: center;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: #edf7ef;
+  color: #168347;
+}
+
+.modal__icon-badge--gas {
+  background: #fef3e7;
+  color: #d97706;
+}
+
+.modal__icon-badge--bank {
+  background: #edf4fc;
+  color: #2563eb;
+}
+
+.modal__icon-badge--alert {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.modal-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #eef2ef;
+}
+
+.profile-photo-selector {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 13px 15px;
+  border: 1px solid #e5ebe7;
+  border-radius: 12px;
+  background: #fbfcfb;
+}
+
+.profile-photo-preview img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #389f51;
+}
+
+.profile-photo-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.profile-photo-info strong {
+  color: #233247;
+  font-size: .88rem;
+}
+
+.profile-photo-info small {
+  color: #7a8798;
+  font-size: .76rem;
+}
+
+.profile-photo-options {
+  display: flex;
+  gap: 12px;
+  margin-top: 5px;
+}
+
+.photo-option-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #405167;
+  font-size: .8rem;
+  cursor: pointer;
+}
+
+.callout {
+  display: flex;
+  gap: 12px;
+  padding: 13px 15px;
+  border-radius: 11px;
+  font-size: .84rem;
+  line-height: 1.45;
+}
+
+.callout strong {
+  display: block;
+  margin-bottom: 2px;
+  font-size: .86rem;
+}
+
+.callout p {
+  margin: 0;
+  font-size: .8rem;
+  line-height: 1.45;
+}
+
+.callout--success {
+  background: #edf7ef;
+  border: 1px solid #cce5d2;
+  color: #165a32;
+}
+
+.callout--warning {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+}
+
+.callout--danger {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.callout--neutral {
+  background: #f6f8f6;
+  border: 1px solid #e2e8e5;
+  color: #3f4c5a;
+}
+
+.callout__icon {
+  flex: 0 0 auto;
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+
+.doc-list-card {
+  border: 1px solid #e5ebe7;
+  border-radius: 13px;
+  padding: 13px 16px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.doc-list-card h3 {
+  margin: 0 0 2px;
+  font-size: .86rem;
+  font-weight: 640;
+  color: #233247;
+}
+
+.doc-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 0;
+  border-bottom: 1px solid #f2f5f3;
+}
+
+.doc-item:last-child {
+  border-bottom: 0;
+}
+
+.doc-item strong {
+  display: block;
+  font-size: .82rem;
+  color: #314156;
+}
+
+.doc-item p {
+  margin: 0;
+  font-size: .78rem;
+  color: #68778a;
+}
+
+.doc-file-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid #f2f5f3;
+}
+
+.doc-file-row:last-child {
+  border-bottom: 0;
+}
+
+.doc-file-icon {
+  font-size: 1.15rem;
+}
+
+.doc-file-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.doc-file-info strong {
+  display: block;
+  font-size: .81rem;
+  color: #314156;
+}
+
+.doc-file-info small {
+  color: #7a8798;
+  font-size: .72rem;
+}
+
+.review-state-bar {
+  padding: 12px;
+  border: 1px dashed #cfe0d4;
+  border-radius: 10px;
+  background: #f8fbf9;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.review-state-bar__label {
+  font-size: .75rem;
+  font-weight: 600;
+  color: #405167;
+}
+
+.review-state-bar__pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.review-state-bar__pills .pill {
+  cursor: pointer;
+  border: 0;
+}
+
+.review-state-bar__pills .pill.is-active {
+  box-shadow: 0 0 0 2px #168347;
+}
+
+.session-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid #f2f5f3;
+}
+
+.session-icon {
+  font-size: 1.25rem;
+}
+
+.session-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.session-info strong {
+  display: block;
+  font-size: .81rem;
+  color: #314156;
+}
+
+.session-info small {
+  color: #7a8798;
+  font-size: .73rem;
+}
+
+.day-pills {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.day-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid #dce4de;
+  background: #fff;
+  color: #314156;
+  font-size: .8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .15s;
+}
+
+.day-pill input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.day-pill:has(input:checked) {
+  background: #168347;
+  border-color: #168347;
+  color: #fff;
+}
+
+@media (max-width: 690px) {
+  .runner-stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .runner-profile__availability-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 16px;
+  }
+
+  .runner-profile__avail-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .runner-profile__avail-btn {
+    flex: 1;
+  }
+}
