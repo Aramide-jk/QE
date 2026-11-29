@@ -250,7 +250,7 @@ export async function apiClient<T>(
   const url = endpoint.startsWith("http")
     ? endpoint
     : `${API_BASE_URL}${endpoint}`;
-  let token = getStoredToken();
+  const token = getStoredToken();
 
   const headers: Record<string, string> = {
     "Content-Type": "application/json",

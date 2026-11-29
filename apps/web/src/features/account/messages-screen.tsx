@@ -155,9 +155,9 @@ export function MessagesScreen() {
         quote: initialQuote,
       };
       dispatch({ type: "ENSURE_CONVERSATION", conversation: newConversation });
-      setSelectedId(normalizedRequest);
     } else if (!selectedId) {
-      setSelectedId(normalizedRequest);
+      // The selected conversation is synchronized below so this effect does
+      // not synchronously schedule another render after dispatching state.
     }
   }, [
     normalizedRequest,
@@ -170,6 +170,16 @@ export function MessagesScreen() {
     dispatch,
     selectedId,
   ]);
+
+  useEffect(() => {
+    if (!normalizedRequest || selectedId === normalizedRequest) return;
+
+    const selectionTimer = window.setTimeout(() => {
+      setSelectedId(normalizedRequest);
+    }, 0);
+
+    return () => window.clearTimeout(selectionTimer);
+  }, [normalizedRequest, selectedId]);
 
   const conversations = useMemo(
     () =>
@@ -210,13 +220,16 @@ export function MessagesScreen() {
       effectiveOrderId: orderId || orderObj?.id,
       effectiveAliasId: aliasId,
     };
-  }, [active?.orderId, active?.id, state.orders]);
+  }, [active, state.orders]);
 
   const activeId = active?.id;
   const activeMessagesRef = useRef(active?.messages);
-  activeMessagesRef.current = active?.messages;
   const activeQuoteRef = useRef(active?.quote);
-  activeQuoteRef.current = active?.quote;
+
+  useEffect(() => {
+    activeMessagesRef.current = active?.messages;
+    activeQuoteRef.current = active?.quote;
+  }, [active?.messages, active?.quote]);
 
   // Sync with local storage, real-time events and backend API
   useEffect(() => {

@@ -1,7 +1,25 @@
+interface InquiryRecord {
+  id: string;
+  conversation_key: string;
+  buyer_name_snapshot: string;
+  status: string;
+  created_at: string;
+  updated_at: string;
+  unread_for_vendor: boolean;
+  quote?: unknown;
+}
+
+interface InquiryMessageRecord {
+  id: string;
+  author_type: string;
+  body: string;
+  created_at: string;
+}
+
 export function toInquiryResponse(
-  inquiry: any,
+  inquiry: InquiryRecord,
   vendor: { id: string; name: string },
-  messages: any[],
+  messages: InquiryMessageRecord[],
 ) {
   return {
     id: inquiry.id,

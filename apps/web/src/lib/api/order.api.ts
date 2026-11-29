@@ -235,14 +235,14 @@ export function mapBackendOrderToDemoOrder(
               ? "Completed"
               : "In progress",
     totalMinor: bo.totalKobo,
-    checkoutMode: bo.checkoutMode?.toLowerCase() as any,
+    checkoutMode: bo.checkoutMode?.toLowerCase() as "express" | "manual" | undefined,
     lifecycleStage,
     paymentStatus: isConfirmedPaid
       ? "confirmed"
       : bo.status === "AWAITING_PAYMENT" || bo.status === "PAYMENT_REQUIRED"
         ? "required"
         : "not_required",
-    fulfillment: bo.fulfillmentMode?.toLowerCase() as any,
+    fulfillment: bo.fulfillmentMode?.toLowerCase() as "delivery" | "pickup" | undefined,
     deliveryAddress: bo.dropoffAddressText,
     subtotalMinor: bo.subtotalKobo,
     deliveryFeeMinor: bo.deliveryFeeKobo,
@@ -322,8 +322,8 @@ export const orderApi = {
 
   async simulatePayment(
     orderId: string,
-  ): Promise<{ order: BackendOrderDto; paymentIntent: any }> {
-    return apiClient<{ order: BackendOrderDto; paymentIntent: any }>(
+  ): Promise<{ order: BackendOrderDto; paymentIntent: unknown }> {
+    return apiClient<{ order: BackendOrderDto; paymentIntent: unknown }>(
       `/orders/${orderId}/simulate-payment`,
       {
         method: "POST",

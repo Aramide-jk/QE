@@ -343,8 +343,8 @@ export const vendorApi = {
     orderId: string,
     status: string,
     cancelReason?: string,
-  ): Promise<any> {
-    return apiClient<any>(`/orders/${orderId}/status`, {
+  ): Promise<Record<string, unknown>> {
+    return apiClient<Record<string, unknown>>(`/orders/${orderId}/status`, {
       method: "PATCH",
       body: JSON.stringify({ status, cancelReason }),
     });
@@ -354,8 +354,8 @@ export const vendorApi = {
     vendorId: string,
     orderId: string,
     dto: RevisePriceDto,
-  ): Promise<any> {
-    return apiClient<any>(
+  ): Promise<Record<string, unknown>> {
+    return apiClient<Record<string, unknown>>(
       `/vendors/${vendorId}/orders/${orderId}/revise-price`,
       {
         method: "POST",
@@ -450,7 +450,13 @@ export function mapBackendOrderToVendorOrder(
           : "Food & Drinks",
     title,
     buyerName:
-      (bo as any).buyer?.name || (bo as any).buyer?.email || "Campus Student",
+      (bo as import("./order.api").BackendOrderDto & {
+        buyer?: { name?: string; email?: string };
+      }).buyer?.name ||
+      (bo as import("./order.api").BackendOrderDto & {
+        buyer?: { name?: string; email?: string };
+      }).buyer?.email ||
+      "Campus Student",
     timing: bo.scheduledWindowStart ? "Scheduled" : "ASAP",
     scheduledWindow: bo.scheduledWindowStart
       ? `${new Date(bo.scheduledWindowStart).toLocaleTimeString()} WAT`
@@ -474,7 +480,7 @@ export function mapBackendOrderToVendorOrder(
     ].includes(bo.status)
       ? "ready"
       : "awaiting_dispatch",
-    checkoutMode: bo.checkoutMode?.toLowerCase() as any,
+    checkoutMode: bo.checkoutMode?.toLowerCase() as "express" | "manual" | undefined,
     orderNumber: bo.orderNumber,
     rawStatus: bo.status,
     pickupHandoverComplete:

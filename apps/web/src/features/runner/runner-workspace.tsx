@@ -42,14 +42,11 @@ import {
 } from "@/lib/location/abu-landmarks";
 import {
   emitRunnerLocation,
-  isTrackingConfigured,
-  subscribeToRunnerAlerts,
-  type IncomingRunnerOfferAlert,
 } from "@/lib/api/tracking-socket";
-import { IncomingOfferModal } from "./components/incoming-offer-modal";
 import { usePushNotifications } from "@/hooks/use-push-notifications";
 import {
   useEffect,
+  useCallback,
   useMemo,
   useRef,
   useState,
@@ -107,6 +104,39 @@ export interface RunnerOffer {
   zone: "Samaru" | "Kongo";
 }
 
+interface RunnerLiveProfile {
+  readonly id?: string;
+  readonly status?: string;
+  readonly account?: { readonly fullName?: string };
+}
+
+interface RunnerLiveOrder {
+  readonly vendor?: { readonly name?: string };
+  readonly pickupAddressText?: string;
+  readonly dropoffAddressText?: string;
+  readonly orderNumber?: string;
+  readonly serviceType?: string;
+  readonly deliveryFeeKobo?: number;
+  readonly buyer?: { readonly fullName?: string; readonly phone?: string };
+}
+
+interface RunnerLiveJob {
+  readonly order?: RunnerLiveOrder;
+  readonly orderId?: string;
+  readonly status?: string;
+}
+
+interface RunnerLiveAssignment {
+  readonly id: string;
+  readonly jobId?: string;
+  readonly job?: RunnerLiveJob;
+}
+
+interface RunnerLiveOffer {
+  readonly id: string;
+  readonly job?: RunnerLiveJob;
+}
+
 const offers: RunnerOffer[] = [
   {
     id: "offer-1",
@@ -130,20 +160,30 @@ const offers: RunnerOffer[] = [
   },
 ];
 
+function createLocalMessageId(prefix: string): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return `${prefix}-${crypto.randomUUID()}`;
+  }
+
+  return `${prefix}-${new Date().getTime()}`;
+}
+
+function getErrorMessage(error: unknown, fallback: string): string {
+  return error instanceof Error && error.message ? error.message : fallback;
+}
+
 export function RunnerWorkspace({ view }: { view: RunnerView }) {
   const { state } = useBuyerDemo();
   const runner = state.runnerProfile;
-  const [online, setOnline] = useState(false);
-  const [liveProfile, setLiveProfile] = useState<any>(null);
+  const [online] = useState(false);
+  const [liveProfile] = useState<RunnerLiveProfile | null>(null);
   const [liveApplication, setLiveApplication] =
     useState<Awaited<ReturnType<typeof runnerApi.getMyApplication>>>(null);
-  const [liveOffers, setLiveOffers] = useState<any[]>([]);
-  const [liveAssignment, setLiveAssignment] = useState<any>(null);
+  const [liveOffers] = useState<RunnerLiveOffer[]>([]);
+  const [liveAssignment] = useState<RunnerLiveAssignment | null>(null);
   const [accepted, setAccepted] = useState<string | null>(null);
   const [declinedOfferIds, setDeclinedOfferIds] = useState<string[]>([]);
   const [notice, setNotice] = useState("");
-  const [incomingOffer, setIncomingOffer] =
-    useState<IncomingRunnerOfferAlert | null>(null);
 
   const {
     isSupported: isPushSupported,
@@ -152,59 +192,6 @@ export function RunnerWorkspace({ view }: { view: RunnerView }) {
     subscribeToPush,
     unsubscribeFromPush,
   } = usePushNotifications();
-
-  // Listen for real-time dispatch alerts for this runner
-  useEffect(() => {
-    if (!online || liveApplication || !isTrackingConfigured()) return;
-    const runnerId = liveProfile?.id || (runner as any)?.id || "RUNNER-DEMO";
-    const unsubscribe = subscribeToRunnerAlerts(runnerId, (alert) => {
-      setIncomingOffer(alert);
-      refreshData();
-    });
-    return () => unsubscribe();
-  }, [online, liveApplication, liveProfile?.id, (runner as any)?.id]);
-
-  const handleAcceptIncomingOffer = async (offer: IncomingRunnerOfferAlert) => {
-    try {
-      setNotice(
-        `Claiming dispatch offer for order #${offer.orderNumber || offer.jobId.slice(0, 8)}...`,
-      );
-      await runnerApi.claimOffer(offer.offerId);
-      setAccepted(offer.offerId);
-      setIncomingOffer(null);
-      setNotice("Job successfully claimed! Proceeding to pickup handover.");
-      await refreshData();
-    } catch (err: any) {
-      console.warn("Claim incoming offer error:", err);
-      setNotice(
-        err?.message ||
-          "Could not claim offer. It may have expired or been claimed by another runner.",
-      );
-      setIncomingOffer(null);
-    }
-  };
-
-  const handleDeclineIncomingOffer = (offerId: string) => {
-    setDeclinedOfferIds((prev) => [...prev, offerId]);
-    setIncomingOffer(null);
-    setNotice("Offer declined.");
-  };
-
-  const refreshData = async () => {
-    try {
-      const [offersRes, assignmentRes] = await Promise.all([
-        runnerApi.getMyOffers().catch(() => []),
-        runnerApi.getMyActiveAssignment().catch(() => null),
-      ]);
-      setLiveOffers(Array.isArray(offersRes) ? offersRes : []);
-      setLiveAssignment(assignmentRes || null);
-      if (assignmentRes?.id && !accepted) {
-        setAccepted(assignmentRes.id);
-      }
-    } catch (e) {
-      // quiet poll
-    }
-  };
 
   useEffect(() => {
     let cancelled = false;
@@ -281,6 +268,65 @@ export function RunnerWorkspace({ view }: { view: RunnerView }) {
     state.profile.isRunner ||
     state.profile.runnerApplication?.status === "approved";
 
+  const currentActiveOffer: RunnerOffer | null = useMemo(() => {
+    if (liveAssignment?.job) {
+      const order = liveAssignment.job.order;
+      const vendor = order?.vendor;
+      const pickupLandmark =
+        vendor?.name || order?.pickupAddressText || "Food Court, Samaru Campus";
+      const dropoffLandmark = order?.dropoffAddressText || "Suleiman Hall";
+      const orderNum =
+        order?.orderNumber || liveAssignment.job.orderId?.slice(0, 8);
+      return {
+        id: liveAssignment.id,
+        orderId: liveAssignment.job.orderId,
+        orderNumber: order?.orderNumber || orderNum,
+        title: `Order #${orderNum}`,
+        detail: `${pickupLandmark} → ${dropoffLandmark}`,
+        pickupLandmark,
+        dropoffLandmark,
+        earnings: order?.deliveryFeeKobo || 70000,
+        type: "Active Assignment",
+        zone: "Samaru" as const,
+      };
+    }
+    if (accepted) {
+      const match =
+        displayOffers.find((o) => o.id === accepted) ||
+        offers.find((o) => o.id === accepted);
+      const demoOrder =
+        state.orders.find(
+          (o) =>
+            o.id === match?.orderId ||
+            o.id === accepted ||
+            (o.runner && o.status === "active"),
+        ) || state.orders[0];
+
+      if (match) {
+        return {
+          ...match,
+          orderId: match.orderId || demoOrder?.id || "QE-DEMO-ORDER",
+          orderNumber: match.orderNumber || demoOrder?.id || match.title,
+        };
+      }
+      if (demoOrder) {
+        return {
+          id: demoOrder.id,
+          orderId: demoOrder.id,
+          orderNumber: demoOrder.id,
+          title: `Order #${demoOrder.id}`,
+          detail: "Campus delivery",
+          pickupLandmark: demoOrder.vendor || "Campus Vendor",
+          dropoffLandmark: demoOrder.deliveryAddress || "Hostel",
+          earnings: 70000,
+          type: "Demo Order",
+          zone: "Samaru" as const,
+        };
+      }
+    }
+    return null;
+  }, [liveAssignment, accepted, displayOffers, state.orders]);
+
   if (
     !isApprovedRunner &&
     !liveProfile &&
@@ -321,65 +367,6 @@ export function RunnerWorkspace({ view }: { view: RunnerView }) {
       </WorkspaceShell>
     );
   }
-  const currentActiveOffer: RunnerOffer | null = useMemo(() => {
-    if (liveAssignment?.job) {
-      const order = liveAssignment.job.order;
-      const vendor = order?.vendor;
-      const pickupLandmark =
-        vendor?.name || order?.pickupAddressText || "Food Court, Samaru Campus";
-      const dropoffLandmark = order?.dropoffAddressText || "Suleiman Hall";
-      const orderNum =
-        order?.orderNumber || liveAssignment.job.orderId?.slice(0, 8);
-      return {
-        id: liveAssignment.id,
-        orderId: liveAssignment.job.orderId,
-        orderNumber: order?.orderNumber || orderNum,
-        title: `Order #${orderNum}`,
-        detail: `${pickupLandmark} → ${dropoffLandmark}`,
-        pickupLandmark,
-        dropoffLandmark,
-        earnings: order?.deliveryFeeKobo || 70000,
-        type: "Active Assignment",
-        zone: "Samaru" as const,
-      };
-    }
-    if (accepted) {
-      const match =
-        displayOffers.find((o) => o.id === accepted) ||
-        offers.find((o) => o.id === accepted);
-      const demoOrder =
-        state.orders.find(
-          (o) =>
-            o.id === (match as any)?.orderId ||
-            o.id === accepted ||
-            (o.runner && o.status === "active"),
-        ) || state.orders[0];
-
-      if (match) {
-        return {
-          ...match,
-          orderId: match.orderId || demoOrder?.id || "QE-DEMO-ORDER",
-          orderNumber: match.orderNumber || demoOrder?.id || match.title,
-        };
-      }
-      if (demoOrder) {
-        return {
-          id: demoOrder.id,
-          orderId: demoOrder.id,
-          orderNumber: demoOrder.id,
-          title: `Order #${demoOrder.id}`,
-          detail: "Campus delivery",
-          pickupLandmark: demoOrder.vendor || "Campus Vendor",
-          dropoffLandmark: demoOrder.deliveryAddress || "Hostel",
-          earnings: 70000,
-          type: "Demo Order",
-          zone: "Samaru" as const,
-        };
-      }
-    }
-    return null;
-  }, [liveAssignment, accepted, displayOffers, state.orders]);
-
   return (
     <WorkspaceShell
       label="Runner workspace"
@@ -393,11 +380,6 @@ export function RunnerWorkspace({ view }: { view: RunnerView }) {
         href: routes.runner.profile,
       }}
     >
-      <IncomingOfferModal
-        offer={incomingOffer}
-        onAccept={handleAcceptIncomingOffer}
-        onDecline={handleDeclineIncomingOffer}
-      />
       <p className="sr-only" role="status" aria-live="polite">
         {notice}
       </p>
@@ -485,7 +467,6 @@ export function RunnerWorkspace({ view }: { view: RunnerView }) {
             setNotice={setNotice}
             offersList={displayOffers}
             liveAssignment={liveAssignment}
-            onRefresh={refreshData}
             onDeclineOffer={(offerId) =>
               setDeclinedOfferIds((prev) => [...prev, offerId])
             }
@@ -496,7 +477,6 @@ export function RunnerWorkspace({ view }: { view: RunnerView }) {
           <RunnerMessages
             liveAssignment={liveAssignment}
             activeOffer={currentActiveOffer}
-            setNotice={setNotice}
           />
         )}
         {view === "profile" && <RunnerProfile setNotice={setNotice} />}
@@ -514,7 +494,7 @@ function Dashboard({
   online: boolean;
   accepted: string | null;
   offersList: RunnerOffer[];
-  activeAssignment: any;
+  activeAssignment: RunnerLiveAssignment | null;
 }) {
   const [mapView, setMapView] = useState(false);
 
@@ -715,7 +695,7 @@ function Jobs({
   setAccepted: (value: string | null) => void;
   setNotice: (value: string) => void;
   offersList: RunnerOffer[];
-  liveAssignment: any;
+  liveAssignment: RunnerLiveAssignment | null;
   onRefresh?: () => Promise<void>;
   onDeclineOffer?: (offerId: string) => void;
 }) {
@@ -839,7 +819,7 @@ function Jobs({
         heading: 90,
         speedMps: 4.5,
       });
-      setLastBroadcastTime(new Date());
+      queueMicrotask(() => setLastBroadcastTime(new Date()));
     }
   }, [isBroadcastingGps, currentBroadcastCoords, effectiveOrderId]);
 
@@ -879,11 +859,13 @@ function Jobs({
       setAccepted(offer.id);
       setNotice("Job successfully claimed! Proceed to pickup handover.");
       await onRefresh?.();
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.warn("Claim offer error:", err);
       setNotice(
-        err?.message ||
+        getErrorMessage(
+          err,
           "Could not claim offer. It may have expired or been claimed by another runner.",
+        ),
       );
     }
   };
@@ -901,8 +883,8 @@ function Jobs({
       setPin("");
       setNotice("Pickup verified! Order is now in transit to customer.");
       await onRefresh?.();
-    } catch (err: any) {
-      setPinError(err?.message || "Invalid pickup PIN. In testing: use 1234");
+    } catch (err: unknown) {
+      setPinError(getErrorMessage(err, "Invalid pickup PIN. In testing: use 1234"));
     } finally {
       setVerifying(false);
     }
@@ -921,8 +903,8 @@ function Jobs({
       setPin("");
       setNotice("Delivery verified! Order completed and earnings credited.");
       await onRefresh?.();
-    } catch (err: any) {
-      setPinError(err?.message || "Invalid delivery PIN. In testing: use 1234");
+    } catch (err: unknown) {
+      setPinError(getErrorMessage(err, "Invalid delivery PIN. In testing: use 1234"));
     } finally {
       setVerifying(false);
     }
@@ -1961,7 +1943,7 @@ function RunnerOrderChatContent({
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const loadAndSyncMessages = async () => {
+  const loadAndSyncMessages = useCallback(async () => {
     const localMsgs = chatApi.getLocalMessages(orderId, aliasOrderId);
     let backendMsgs: BackendChatMessageDto[] = [];
     const targetBackendId =
@@ -2000,11 +1982,15 @@ function RunnerOrderChatContent({
     }
 
     setMessages(merged);
-  };
+  }, [aliasOrderId, orderId]);
 
   useEffect(() => {
-    loadAndSyncMessages();
-    const interval = setInterval(loadAndSyncMessages, 2500);
+    const initialLoadTimer = window.setTimeout(() => {
+      void loadAndSyncMessages();
+    }, 0);
+    const interval = window.setInterval(() => {
+      void loadAndSyncMessages();
+    }, 2500);
 
     const onChatUpdate = (e: Event) => {
       const detail = (e as CustomEvent)?.detail;
@@ -2016,16 +2002,17 @@ function RunnerOrderChatContent({
           (detail.orderId === aliasOrderId ||
             detail.aliasOrderId === aliasOrderId))
       ) {
-        loadAndSyncMessages();
+        void loadAndSyncMessages();
       }
     };
     window.addEventListener("quickerrand_chat_updated", onChatUpdate);
 
     return () => {
+      window.clearTimeout(initialLoadTimer);
       clearInterval(interval);
       window.removeEventListener("quickerrand_chat_updated", onChatUpdate);
     };
-  }, [orderId, aliasOrderId]);
+  }, [aliasOrderId, loadAndSyncMessages, orderId]);
 
   useEffect(() => {
     scrollToBottom();
@@ -2035,7 +2022,7 @@ function RunnerOrderChatContent({
     if (!text.trim()) return;
     const cleanText = text.trim();
     const newMsg: LocalOrderChatMessage = {
-      id: `runner-msg-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      id: createLocalMessageId("runner-msg"),
       sender: "runner",
       body: cleanText,
       sentAt: new Date().toISOString(),
@@ -2228,11 +2215,9 @@ function RunnerOrderChatModal({
 function RunnerMessages({
   liveAssignment,
   activeOffer,
-  setNotice,
 }: {
-  liveAssignment?: any;
+  liveAssignment?: RunnerLiveAssignment | null;
   activeOffer?: RunnerOffer | null;
-  setNotice?: (value: string) => void;
 }) {
   const { state } = useBuyerDemo();
   const effectiveOrderId =

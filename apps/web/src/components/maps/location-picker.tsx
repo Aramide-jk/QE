@@ -3,10 +3,8 @@
 import React, { useState, useEffect, useId } from 'react';
 import {
   Coordinates,
-  CampusZone,
   CampusLandmark,
   LocationDetails,
-  GeolocationState,
 } from '../../lib/location/types';
 import {
   searchLandmarks,
@@ -15,7 +13,6 @@ import {
 } from '../../lib/location/abu-landmarks';
 import {
   requestCurrentLocation,
-  checkGeolocationPermission,
 } from '../../lib/location/geolocation';
 import { InteractiveCampusMap } from './interactive-campus-map';
 import { SavedPlace } from '../../lib/buyer/types';
@@ -27,7 +24,6 @@ import {
   ChevronDown,
   ChevronUp,
   Bookmark,
-  AlertCircle,
   Loader2,
   Navigation,
 } from 'lucide-react';
@@ -54,22 +50,25 @@ export function LocationPicker({
   pinType = 'point',
   required = false,
   className = '',
-  allowSavePlace = false,
-  onSavePlace,
 }: LocationPickerProps) {
   const componentId = useId();
   const [searchQuery, setSearchQuery] = useState(value.landmark || '');
   const [isOpenDropdown, setIsOpenDropdown] = useState(false);
   const [showMap, setShowMap] = useState(false);
-  const [geoState, setGeoState] = useState<GeolocationState>('prompt');
   const [geoLoading, setGeoLoading] = useState(false);
   const [geoFeedback, setGeoFeedback] = useState<string | null>(null);
 
   // Sync search input with value.landmark
   useEffect(() => {
-    if (value.landmark && value.landmark !== searchQuery) {
-      setSearchQuery(value.landmark);
-    }
+    if (!value.landmark) return;
+
+    const syncTimer = window.setTimeout(() => {
+      setSearchQuery((current) =>
+        current === value.landmark ? current : value.landmark,
+      );
+    }, 0);
+
+    return () => window.clearTimeout(syncTimer);
   }, [value.landmark]);
 
   const searchResults = searchLandmarks(searchQuery, value.zone);
@@ -260,7 +259,7 @@ export function LocationPicker({
                 })
               ) : (
                 <div className="p-3 text-xs text-slate-500 text-center">
-                  No registered campus landmarks found for "{searchQuery}". You can select your location on the map or enter details below.
+                  No registered campus landmarks found for &quot;{searchQuery}&quot;. You can select your location on the map or enter details below.
                 </div>
               )}
             </div>

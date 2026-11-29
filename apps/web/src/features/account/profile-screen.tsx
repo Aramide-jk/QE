@@ -108,7 +108,7 @@ export function ProfileScreen() {
         .listSavedAddresses()
         .then((remotePlaces) => {
           if (remotePlaces && remotePlaces.length > 0) {
-            remotePlaces.forEach((rp: any) => {
+            remotePlaces.forEach((rp) => {
               if (
                 !profile.places.some(
                   (p) => p.id === rp.id || p.label === rp.label,

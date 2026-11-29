@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { MessageSquare, Send, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TextInput } from "@/components/ui/form-field";
@@ -11,6 +11,14 @@ import {
   type LocalOrderChatMessage,
 } from "@/lib/api";
 import type { VendorOrder } from "./vendor-types";
+
+function createLocalMessageId(prefix: string): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return `${prefix}-${crypto.randomUUID()}`;
+  }
+
+  return `${prefix}-${new Date().getTime()}`;
+}
 
 export function VendorOrderChatModal({
   order,
@@ -30,7 +38,7 @@ export function VendorOrderChatModal({
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const loadAndSyncMessages = async () => {
+  const loadAndSyncMessages = useCallback(async () => {
     const localMsgs = chatApi.getLocalMessages(orderId, aliasOrderId);
     let backendMsgs: BackendChatMessageDto[] = [];
 
@@ -65,11 +73,15 @@ export function VendorOrderChatModal({
     }
 
     setMessages(merged);
-  };
+  }, [aliasOrderId, order.buyerName, order.id, order.orderNumber, order.placedAt, orderId]);
 
   useEffect(() => {
-    loadAndSyncMessages();
-    const interval = setInterval(loadAndSyncMessages, 2500);
+    const initialLoadTimer = window.setTimeout(() => {
+      void loadAndSyncMessages();
+    }, 0);
+    const interval = window.setInterval(() => {
+      void loadAndSyncMessages();
+    }, 2500);
 
     const onChatUpdate = (e: Event) => {
       const detail = (e as CustomEvent)?.detail;
@@ -80,16 +92,17 @@ export function VendorOrderChatModal({
         (aliasOrderId &&
           (detail.orderId === aliasOrderId || detail.aliasOrderId === aliasOrderId))
       ) {
-        loadAndSyncMessages();
+        void loadAndSyncMessages();
       }
     };
     window.addEventListener("quickerrand_chat_updated", onChatUpdate);
 
     return () => {
+      window.clearTimeout(initialLoadTimer);
       clearInterval(interval);
       window.removeEventListener("quickerrand_chat_updated", onChatUpdate);
     };
-  }, [orderId, aliasOrderId]);
+  }, [aliasOrderId, loadAndSyncMessages, orderId]);
 
   useEffect(() => {
     scrollToBottom();
@@ -99,7 +112,7 @@ export function VendorOrderChatModal({
     if (!text.trim()) return;
     const cleanText = text.trim();
     const newMsg: LocalOrderChatMessage = {
-      id: `vendor-msg-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      id: createLocalMessageId("vendor-msg"),
       sender: "vendor",
       body: cleanText,
       sentAt: new Date().toISOString(),

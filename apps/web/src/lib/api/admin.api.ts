@@ -19,8 +19,8 @@ export interface AuditLogDto {
   action: string;
   resourceType: string;
   resourceId: string;
-  beforeState?: any;
-  afterState?: any;
+  beforeState?: unknown;
+  afterState?: unknown;
   ipAddress?: string;
   userAgent?: string;
   createdAt: string;

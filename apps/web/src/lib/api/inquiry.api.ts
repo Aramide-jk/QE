@@ -39,6 +39,14 @@ export interface SharedVendorInquiry {
   quote?: InquiryQuote;
 }
 
+type ServerInquiry = Partial<SharedVendorInquiry> & {
+  id: string;
+  vendorId?: string;
+  businessId?: string;
+  createdAt?: string | number;
+  updatedAt?: string | number;
+};
+
 const INQUIRIES_STORAGE_KEY = "quickerrand_shared_inquiries";
 
 function readAllInquiries(): SharedVendorInquiry[] {
@@ -80,7 +88,7 @@ if (typeof window !== "undefined") {
 }
 
 function mergeServerInquiry(
-  serverInq: any,
+  serverInq: ServerInquiry,
   list: SharedVendorInquiry[],
 ): boolean {
   if (!serverInq || !serverInq.id) return false;
@@ -88,14 +96,14 @@ function mergeServerInquiry(
   const mapped: SharedVendorInquiry = {
     id: serverInq.id,
     conversationId: serverInq.conversationId || `inquiry-${serverInq.vendorId}`,
-    businessId: serverInq.vendorId || serverInq.businessId,
+    businessId: serverInq.vendorId || serverInq.businessId || "unknown-vendor",
     vendorName: serverInq.vendorName || "Store Partner",
     buyerName: serverInq.buyerName || "Campus Student",
     buyerEmail: serverInq.buyerEmail,
     body: serverInq.body || "",
     status: serverInq.status || "Awaiting quote",
-    createdAt: typeof serverInq.createdAt === "string" ? serverInq.createdAt : new Date(serverInq.createdAt).toISOString(),
-    updatedAt: typeof serverInq.updatedAt === "string" ? serverInq.updatedAt : new Date(serverInq.updatedAt).toISOString(),
+    createdAt: typeof serverInq.createdAt === "string" ? serverInq.createdAt : new Date(serverInq.createdAt ?? Date.now()).toISOString(),
+    updatedAt: typeof serverInq.updatedAt === "string" ? serverInq.updatedAt : new Date(serverInq.updatedAt ?? Date.now()).toISOString(),
     unread: Boolean(serverInq.unread),
     messages: Array.isArray(serverInq.messages) ? serverInq.messages : [],
     quote: serverInq.quote || undefined,
@@ -171,7 +179,7 @@ export const inquiryApi = {
   async syncVendorInquiries(businessId: string): Promise<SharedVendorInquiry[]> {
     if (!businessId) return inquiryApi.getInquiries();
     try {
-      const serverList = await apiClient<any[]>(`/inquiries/vendor/${encodeURIComponent(businessId)}`);
+      const serverList = await apiClient<ServerInquiry[]>(`/inquiries/vendor/${encodeURIComponent(businessId)}`);
       if (Array.isArray(serverList)) {
         const localList = readAllInquiries();
         let changed = false;
@@ -194,7 +202,7 @@ export const inquiryApi = {
   async syncConversationInquiry(conversationId: string): Promise<SharedVendorInquiry | null> {
     if (!conversationId) return null;
     try {
-      const serverInq = await apiClient<any>(`/inquiries/conversation/${encodeURIComponent(conversationId)}`);
+      const serverInq = await apiClient<ServerInquiry>(`/inquiries/conversation/${encodeURIComponent(conversationId)}`);
       if (serverInq) {
         const localList = readAllInquiries();
         if (mergeServerInquiry(serverInq, localList)) {
@@ -263,7 +271,7 @@ export const inquiryApi = {
     dispatchInquiryUpdated(updated.id, updated.businessId);
 
     // Sync with backend asynchronously
-    apiClient<any>("/inquiries/message", {
+    apiClient<ServerInquiry>("/inquiries/message", {
       method: "POST",
       body: JSON.stringify({
         conversationId: params.conversationId,
@@ -321,7 +329,7 @@ export const inquiryApi = {
     dispatchInquiryUpdated(updated.id, updated.businessId);
 
     // Send reply to backend
-    apiClient<any>(`/inquiries/${encodeURIComponent(updated.id)}/reply`, {
+    apiClient<ServerInquiry>(`/inquiries/${encodeURIComponent(updated.id)}/reply`, {
       method: "POST",
       body: JSON.stringify({ text }),
     })
@@ -384,7 +392,7 @@ export const inquiryApi = {
     dispatchInquiryUpdated(updated.id, updated.businessId);
 
     // Send structured quote to backend
-    apiClient<any>(`/inquiries/${encodeURIComponent(updated.id)}/quote`, {
+    apiClient<ServerInquiry>(`/inquiries/${encodeURIComponent(updated.id)}/quote`, {
       method: "POST",
       body: JSON.stringify(quote),
     })
@@ -423,7 +431,7 @@ export const inquiryApi = {
       dispatchInquiryUpdated(list[index].id, list[index].businessId);
 
       // Notify backend
-      apiClient<any>(`/inquiries/${encodeURIComponent(list[index].id)}/approve-quote`, {
+      apiClient<unknown>(`/inquiries/${encodeURIComponent(list[index].id)}/approve-quote`, {
         method: "POST",
       }).catch((err) => {
         console.warn("Backend quote approval sync notice:", err);

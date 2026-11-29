@@ -95,16 +95,16 @@ export const runnerApi = {
     });
   },
 
-  async getMyOffers(): Promise<any[]> {
-    return apiClient<any[]>("/dispatch/offers/me");
+  async getMyOffers(): Promise<unknown[]> {
+    return apiClient<unknown[]>("/dispatch/offers/me");
   },
 
-  async getMyActiveAssignment(): Promise<any> {
-    return apiClient<any>("/dispatch/assignments/me");
+  async getMyActiveAssignment(): Promise<unknown> {
+    return apiClient<unknown>("/dispatch/assignments/me");
   },
 
-  async claimOffer(offerId: string): Promise<any> {
-    return apiClient<any>(`/dispatch/offers/${offerId}/claim`, {
+  async claimOffer(offerId: string): Promise<unknown> {
+    return apiClient<unknown>(`/dispatch/offers/${offerId}/claim`, {
       method: "POST",
     });
   },
@@ -135,7 +135,7 @@ export const runnerApi = {
     );
   },
 
-  async getFulfillmentJob(orderId: string): Promise<any> {
-    return apiClient<any>(`/dispatch/orders/${orderId}/job`);
+  async getFulfillmentJob(orderId: string): Promise<unknown> {
+    return apiClient<unknown>(`/dispatch/orders/${orderId}/job`);
   },
 };
