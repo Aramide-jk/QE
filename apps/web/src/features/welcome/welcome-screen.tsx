@@ -1,91 +1,141 @@
 import Image from "next/image";
-import { Bike, Store } from "lucide-react";
-import { ButtonLink } from "@/components/ui/button";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Bike,
+  Package,
+  ShoppingBag,
+  WalletCards,
+} from "lucide-react";
+import { BrandLogo } from "@/components/layout/brand-logo";
 import { routes } from "@/lib/routes";
+
+const services = [
+  { label: "Shop", icon: ShoppingBag },
+  { label: "Send", icon: Package },
+  { label: "Request", icon: Bike },
+  { label: "Earn", icon: WalletCards },
+];
+
 export function WelcomeScreen() {
   return (
     <main
       id="main-content"
       tabIndex={-1}
-      className="relative grid min-h-dvh place-items-center overflow-hidden bg-surface-welcome px-4 py-8"
+      className="relative isolate flex h-dvh min-h-dvh flex-col overflow-hidden bg-[#f8fcf8] px-4 py-3 text-[#123725] sm:px-6 sm:py-4"
     >
-      <a className="skip-link" href="#main-content">
-        Skip to main content
+      <a className="skip-link" href="#welcome-actions">
+        Skip to actions
       </a>
+
       <div
         aria-hidden="true"
-        className="absolute -bottom-36 -left-24 h-80 w-[70%] rotate-6 rounded-[50%] bg-welcome-wave-one"
+        className="absolute -left-36 -top-36 size-[27rem] rounded-full bg-[radial-gradient(circle_at_center,_#d8ffd7_0%,_#effdef_55%,_transparent_70%)] opacity-80"
       />
       <div
         aria-hidden="true"
-        className="absolute -bottom-48 left-[22%] h-72 w-[76%] -rotate-3 rounded-[50%] bg-welcome-wave-two"
+        className="absolute -bottom-44 -right-44 size-[34rem] rounded-full bg-[radial-gradient(circle_at_center,_#dcffcc_0%,_#edffea_54%,_transparent_70%)] opacity-80"
       />
+
+      <header className="relative z-10 flex h-12 w-full shrink-0 items-center justify-between sm:h-14">
+        <Link
+          href={routes.welcome}
+          aria-label="QuickErrand home"
+        >
+          <BrandLogo className="h-12 contrast-125 saturate-125 sm:h-14" />
+        </Link>
+        <Link
+          href={routes.login}
+          className="inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm font-semibold text-[#064d30] transition-colors hover:bg-[#e8f8ea] sm:text-base"
+        >
+          Log In
+          <ArrowRight className="size-4 -rotate-45 text-[#70bf20]" aria-hidden="true" />
+        </Link>
+      </header>
+
       <section
-        className="relative z-10 w-full max-w-4xl rounded-[1.5rem] border border-border-strong  p-6 shadow-card sm:p-10 lg:p-12"
+        className="welcome-entrance relative z-10 mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center py-2 text-center sm:max-w-5xl sm:py-3"
         aria-labelledby="welcome-title"
       >
-        <div className="flex items-center gap-4">
+        <div
+          className="relative mb-4 grid size-[clamp(7.5rem,18vh,14rem)] place-items-center sm:mb-5"
+          aria-hidden="true"
+        >
+          <div className="welcome-ring absolute inset-0 z-20 rounded-full border-2 border-[#b9f1b9]" />
+          <div className="welcome-ring welcome-ring-delay absolute inset-4 z-20 rounded-full border-2 border-[#91e38d]" />
+          <div className="welcome-orbit absolute inset-0 z-30 rounded-full">
+            <span className="absolute -right-1 top-9 size-4 rounded-full bg-[#8bea32] shadow-[0_3px_9px_rgb(91_180_31_/_0.32)]" />
+          </div>
+          <div className="welcome-orbit-reverse absolute inset-4 z-30 rounded-full">
+            <span className="absolute -left-2 bottom-11 size-3.5 rounded-full bg-[#9bea31] shadow-[0_3px_9px_rgb(91_180_31_/_0.3)]" />
+          </div>
           <Image
             src="/brand/quickerrand-icon.png"
             alt=""
-            width={120}
-            height={120}
-            className="size-16 rounded-2xl object-cover sm:size-20"
+            width={220}
+            height={220}
             priority
+            className="relative z-10 size-[72%] rounded-[2rem] object-cover"
           />
-          <div>
-            <h1
-              id="welcome-title"
-              className="text-2xl font-semibold tracking-[-.025em] sm:text-4xl"
-            >
-              Welcome to QuickErrand
-            </h1>
-            <p className="mt-1 text-sm text-text-muted sm:text-base">
-              Everything you need around campus, delivered.
-            </p>
-          </div>
         </div>
-        <p className="mt-7 max-w-3xl text-base leading-7 text-text-muted sm:text-lg">
-          Order from campus stores, send packages, request safe errands and earn
-          money as a verified runner.
+
+        <h1
+          id="welcome-title"
+          className="max-w-5xl text-[clamp(1.75rem,4.4vw,3.75rem)] font-semibold leading-[1.08] tracking-[-0.04em] text-[#064d30]"
+        >
+          <span className="block">Go about your day.</span>
+          <span className="mt-1 block text-[#168d43]">
+            We&apos;ll handle the errands.
+          </span>
+        </h1>
+        <p className="mt-3 text-sm font-medium leading-5 text-[#51685b] sm:mt-4 sm:text-lg sm:leading-6">
+          Everything you need around campus, delivered.
         </p>
-        <div className="my-8 grid grid-cols-2 gap-3 border-y border-border py-6 sm:gap-8">
-          <div className="text-center">
-            <Store className="mx-auto size-7 text-action" aria-hidden="true" />
-            <h2 className="mt-3 text-sm font-medium sm:text-base">
-              Campus Stores
-            </h2>
-            <p className="mt-1 text-xs text-text-muted sm:text-sm">
-              Food, groceries and more
-            </p>
-          </div>
-          <div className="text-center">
-            <Bike className="mx-auto size-7 text-action" aria-hidden="true" />
-            <h2 className="mt-3 text-sm font-medium sm:text-base">
-              Verified Runners
-            </h2>
-            <p className="mt-1 text-xs text-text-muted sm:text-sm">
-              Pickup and delivery
-            </p>
-          </div>
-        </div>
-        <div className="grid gap-3">
-          <ButtonLink href={routes.signup} className="w-full">
-            Get Started <span aria-hidden="true">→</span>
-          </ButtonLink>
-          <ButtonLink href={routes.home} variant="secondary" className="w-full">
+
+        <ul className="mt-5 flex flex-wrap justify-center gap-x-3 gap-y-2 sm:mt-6 sm:flex-nowrap sm:gap-x-6">
+          {services.map(({ label, icon: Icon }, index) => (
+            <li
+              key={label}
+              className="flex items-center gap-2 text-xs font-semibold text-[#075337] sm:gap-3 sm:text-base"
+            >
+              {index > 0 && (
+                <span
+                  className="mr-1 hidden h-7 w-px bg-[#cbdacf] sm:block"
+                  aria-hidden="true"
+                />
+              )}
+              <span className="grid size-9 place-items-center rounded-xl bg-[#e8f8ea] text-[#075337] sm:size-11">
+                <Icon className="size-4 sm:size-5" aria-hidden="true" />
+              </span>
+              {label}
+            </li>
+          ))}
+        </ul>
+
+        <div id="welcome-actions" className="mt-6 grid w-full max-w-2xl gap-2 sm:mt-7 sm:gap-3">
+          <Link
+            href={routes.signup}
+            className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#00843d] px-6 text-sm font-bold text-white shadow-[0_12px_25px_rgb(0_132_61_/_0.18)] transition-[transform,background-color,box-shadow] hover:bg-[#006f34] hover:shadow-[0_15px_28px_rgb(0_132_61_/_0.24)] active:scale-[0.99] sm:min-h-14 sm:text-lg"
+          >
+            Get Started
+            <ArrowRight className="size-5" aria-hidden="true" />
+          </Link>
+          <Link
+            href={routes.home}
+            className="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-[#08613d] bg-white/55 px-6 text-sm font-bold text-[#075337] transition-colors hover:bg-[#e8f8ea] sm:min-h-14 sm:text-lg"
+          >
             Explore as Guest
-          </ButtonLink>
+          </Link>
         </div>
-        <p className="mt-6 text-center text-sm text-text-muted">
+
+        <p className="mt-4 text-xs text-[#64756b] sm:mt-5 sm:text-sm">
           Already have an account?{" "}
-          <ButtonLink
+          <Link
             href={routes.login}
-            variant="ghost"
-            className="min-h-11 px-2"
+            className="font-bold text-[#55af22] underline-offset-4 hover:underline"
           >
             Log In
-          </ButtonLink>
+          </Link>
         </p>
       </section>
     </main>

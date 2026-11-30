@@ -121,11 +121,73 @@ input {
   color: var(--text);
 }
 
+@keyframes welcome-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes welcome-orbit-reverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes welcome-ring-breathe {
+  0%,
+  100% {
+    opacity: 0.68;
+    transform: scale(0.985);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes welcome-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.welcome-entrance {
+  animation: welcome-enter 500ms ease-out both;
+}
+
+.welcome-orbit {
+  animation: welcome-orbit 14s linear infinite;
+}
+
+.welcome-orbit-reverse {
+  animation: welcome-orbit-reverse 18s linear infinite;
+}
+
+.welcome-ring {
+  animation: welcome-ring-breathe 4s ease-in-out infinite;
+}
+
+.welcome-ring-delay {
+  animation-delay: 500ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .welcome-entrance,
+  .welcome-orbit,
+  .welcome-orbit-reverse,
+  .welcome-ring {
+    animation: none !important;
   }
 }
