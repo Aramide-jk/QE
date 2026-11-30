@@ -60,11 +60,12 @@ export function LocationPicker({
 
   // Sync search input with value.landmark
   useEffect(() => {
-    if (!value.landmark) return;
+    const landmark = value.landmark;
+    if (!landmark) return;
 
     const syncTimer = window.setTimeout(() => {
       setSearchQuery((current) =>
-        current === value.landmark ? current : value.landmark,
+        current === landmark ? current : landmark,
       );
     }, 0);
 

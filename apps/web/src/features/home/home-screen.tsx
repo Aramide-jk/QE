@@ -116,6 +116,7 @@ const APPROX_NEARBY_RUNNERS = [
 export function HomeScreen({ data }: { data: HomeData }) {
   const { state } = useBuyerDemo();
   const { profile } = state;
+  const isSignedIn = state.isSignedIn;
   const [runnerViewMode, setRunnerViewMode] = useState<"list" | "map">("list");
   return (
     <BuyerShell>
@@ -132,12 +133,20 @@ export function HomeScreen({ data }: { data: HomeData }) {
               id="home-heading"
               className="text-2xl font-semibold tracking-[-.03em] sm:text-3xl"
             >
-              {data.user.greeting}, {profile.firstName}!
+              {isSignedIn
+                ? `${data.user.greeting}, ${profile.firstName}!`
+                : "Campus errands, made easy."}
             </h1>
-            <p className="mt-4 flex items-center gap-2 text-sm text-on-action/90">
-              <MapPin className="size-5 shrink-0" aria-hidden="true" />
-              {profile.campus}
-            </p>
+            {isSignedIn ? (
+              <p className="mt-4 flex items-center gap-2 text-sm text-on-action/90">
+                <MapPin className="size-5 shrink-0" aria-hidden="true" />
+                {profile.campus}
+              </p>
+            ) : (
+              <p className="mt-4 text-sm text-on-action/90">
+                Explore verified campus vendors and available services.
+              </p>
+            )}
           </div>
           <div
             aria-hidden="true"
@@ -161,7 +170,7 @@ export function HomeScreen({ data }: { data: HomeData }) {
             priority
           />
         </section>
-        {data.activeRequest && (
+        {isSignedIn && data.activeRequest && (
           <aside className="mt-3 flex items-center gap-3 rounded-card border border-border-strong bg-surface px-4 py-3">
             <span className="grid size-10 shrink-0 place-items-center rounded-full bg-surface-brand-soft text-action">
               <Package className="size-5" aria-hidden="true" />
@@ -266,8 +275,12 @@ export function HomeScreen({ data }: { data: HomeData }) {
               Verified runners for safe tasks.
             </p>
           </div>
-          <ButtonLink href={routes.customErrand} className="shrink-0">
-            Post new errand <span aria-hidden="true">→</span>
+          <ButtonLink
+            href={isSignedIn ? routes.customErrand : routes.login}
+            className="shrink-0"
+          >
+            {isSignedIn ? "Post new errand" : "Sign in to post an errand"}{" "}
+            <span aria-hidden="true">→</span>
           </ButtonLink>
         </aside>
         <section className="mt-8">
@@ -346,51 +359,53 @@ export function HomeScreen({ data }: { data: HomeData }) {
             />
           )}
         </section>
-        <section className="mt-8 pb-8">
-          <SectionTitle>Recent Activity</SectionTitle>
-          {data.activities.length ? (
-            <div className="grid gap-3 md:grid-cols-3">
-              {data.activities.map((a) => (
-                <article
-                  key={a.id}
-                  className="flex items-center gap-3 rounded-card border border-border bg-surface p-3"
-                >
-                  <Image
-                    src={a.image}
-                    alt=""
-                    width={48}
-                    height={48}
-                    className="size-12 rounded-lg object-cover"
-                  />
-
-                  <div className="min-w-0 flex-1">
-                    <h3 className="truncate text-sm font-medium">{a.title}</h3>
-                    <p className="truncate text-xs text-text-muted">
-                      {a.provider} · {a.time}
-                    </p>
-                  </div>
-
-                  <StatusPill
-                    tone={
-                      a.status === "Delivered"
-                        ? "success"
-                        : a.status === "On the way"
-                          ? "info"
-                          : "warning"
-                    }
+        {isSignedIn && (
+          <section className="mt-8 pb-8">
+            <SectionTitle>Recent Activity</SectionTitle>
+            {data.activities.length ? (
+              <div className="grid gap-3 md:grid-cols-3">
+                {data.activities.map((a) => (
+                  <article
+                    key={a.id}
+                    className="flex items-center gap-3 rounded-card border border-border bg-surface p-3"
                   >
-                    {a.status}
-                  </StatusPill>
-                </article>
-              ))}
-            </div>
-          ) : (
-            <EmptyState
-              title="No recent activity"
-              description="Your completed and active requests will appear here."
-            />
-          )}
-        </section>
+                    <Image
+                      src={a.image}
+                      alt=""
+                      width={48}
+                      height={48}
+                      className="size-12 rounded-lg object-cover"
+                    />
+
+                    <div className="min-w-0 flex-1">
+                      <h3 className="truncate text-sm font-medium">{a.title}</h3>
+                      <p className="truncate text-xs text-text-muted">
+                        {a.provider} · {a.time}
+                      </p>
+                    </div>
+
+                    <StatusPill
+                      tone={
+                        a.status === "Delivered"
+                          ? "success"
+                          : a.status === "On the way"
+                            ? "info"
+                            : "warning"
+                      }
+                    >
+                      {a.status}
+                    </StatusPill>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <EmptyState
+                title="No recent activity"
+                description="Your completed and active requests will appear here."
+              />
+            )}
+          </section>
+        )}
       </div>
     </BuyerShell>
   );

@@ -119,7 +119,7 @@ export function ProfileScreen() {
                   label: rp.label,
                   address: rp.addressText,
                   landmark: rp.landmark || "",
-                  instructions: rp.deliveryInstructions || rp.accessNotes || "",
+                  instructions: rp.deliveryInstructions || "",
                   isDefault: rp.isDefault,
                 });
               }
