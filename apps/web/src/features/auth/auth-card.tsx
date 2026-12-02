@@ -172,7 +172,7 @@ function AuthCardContent({ mode }: { mode: "login" | "signup" | "recovery" }) {
       <div className="pointer-events-none absolute -bottom-52 -right-36 size-[35rem] rounded-full bg-[#e3f5e6] sm:-bottom-64 sm:-right-40 sm:size-[46rem]" />
       <Link
         href={routes.welcome}
-        className="relative z-10 inline-flex h-fit items-center gap-2 text-sm font-medium text-text hover:text-action focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-action sm:text-base"
+        className="absolute left-5 top-7 z-10 inline-flex items-center gap-2 text-sm font-medium text-text hover:text-action focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-action sm:left-10 sm:top-10 sm:text-base"
       >
         <ArrowLeft className="size-5" aria-hidden="true" />
         Back
