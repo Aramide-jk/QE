@@ -143,6 +143,15 @@ export function inferProductCategory(
   return "Special Dishes";
 }
 
+function inferFoodCategoryId(name: string, description?: string): string | undefined {
+  const text = `${name} ${description || ""}`.toLowerCase();
+  if (text.includes("rice") || text.includes("beans") || text.includes("plantain")) return "meals";
+  if (text.includes("shawarma") || text.includes("wrap") || text.includes("burger")) return "quick-bites";
+  if (text.includes("pie") || text.includes("bread") || text.includes("cake")) return "bread-bakery";
+  if (text.includes("drink") || text.includes("chapman") || text.includes("zobo") || text.includes("water")) return "drinks";
+  return undefined;
+}
+
 /**
  * Transforms backend catalog item into frontend Product shape
  */
@@ -168,6 +177,7 @@ export function mapBackendItemToProduct(item: BackendCatalogItemDto): Product {
     name: item.name,
     description: item.description || "",
     category: inferProductCategory(item.name, item.description),
+    categoryId: inferFoodCategoryId(item.name, item.description),
     image: item.imageUrl || "/brand/quickerrand-icon.png",
     priceMinor: item.priceKobo,
     available: item.isAvailable,

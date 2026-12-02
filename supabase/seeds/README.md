@@ -9,8 +9,8 @@
 
 The seed expects `test-buyer@quickerrand.dev`, `test-vendor@quickerrand.dev`,
 `test-runner@quickerrand.dev`, and `test-admin@quickerrand.dev`. The seed is
-additive and idempotent. It creates a test campus, one approved
-test food vendor, and two catalog items; it assigns the registered test users
+additive and idempotent. It creates a test campus, five approved food vendors,
+six approved provisions vendors, and varied catalog items; it assigns the registered test users
 Buyer, Vendor Owner, Runner, and Super Admin roles. It intentionally does not
 create real credentials, payment records, service zones, specialist-service
 approval, storage objects, or gas availability.

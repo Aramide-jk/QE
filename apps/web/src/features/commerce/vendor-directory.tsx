@@ -72,9 +72,14 @@ export function VendorDirectory({ kind }: { kind: VendorKind }) {
           campuses.map((campus) => vendorApi.listVendors(campus.id)),
         );
         if (!cancelled) {
-          const mapped = vendorLists
-            .flat()
-            .map((vendor) => mapBackendVendorToFrontend(vendor, []));
+          const mapped = await Promise.all(
+            vendorLists.flat().map(async (vendor) =>
+              mapBackendVendorToFrontend(
+                vendor,
+                await vendorApi.getVendorCatalog(vendor.id).catch(() => []),
+              ),
+            ),
+          );
           setLiveVendors(mapped);
         }
       } catch {
