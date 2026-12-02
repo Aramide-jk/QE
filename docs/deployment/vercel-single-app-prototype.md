@@ -76,6 +76,10 @@ or `404` results rather than `503`:
 - `/api/v1/orders/:orderId` (authenticated buyer-owned order detail)
 - `/api/v1/users/me/addresses` (authenticated buyer-owned saved locations;
   requires migration 4)
+- `PATCH /api/v1/users/me/addresses/:addressId` (authenticated buyer-owned
+  saved-location edit/default change; requires
+  `202611300001_saved_location_updates.sql` after the earlier saved-location
+  migration)
 - `/api/v1/auth/profile` (authenticated own-name/phone update; requires
   migration 5)
 - `/api/v1/inquiries/message`, `/api/v1/inquiries/conversation/:conversationId`,

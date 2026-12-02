@@ -156,6 +156,25 @@ export function buyerDemoReducer(
         : state;
     case "SIGN_IN":
       return { ...state, isSignedIn: true };
+    case "START_REAL_SESSION":
+      return {
+        ...state,
+        isSignedIn: true,
+        cart: [],
+        orders: [],
+        walletActivities: [],
+        conversations: [],
+        profile: {
+          ...state.profile,
+          ...action.profile,
+          avatar: "",
+          campus: "",
+          places: [],
+          notificationsEnabled: false,
+          isRunner: false,
+          runnerApplication: undefined,
+        },
+      };
     case "SIGN_OUT":
       return { ...state, isSignedIn: false };
     case "ADD_CART_ITEM": {

@@ -1,4 +1,4 @@
-import { apiClient, getStoredUser } from "./api-client";
+import { ApiError, getStoredUser } from "./api-client";
 
 export interface BackendChatMessageDto {
   id: string;
@@ -97,19 +97,27 @@ export function mergeAndDeduplicateMessages(
 }
 
 export const chatApi = {
-  async getMessages(orderId: string): Promise<BackendChatMessageDto[]> {
-    return apiClient<BackendChatMessageDto[]>(`/orders/${orderId}/messages`);
+  async getMessages(_orderId: string): Promise<BackendChatMessageDto[]> {
+    // Order chat persistence is intentionally not part of the current
+    // marketplace schema. Returning no remote records keeps the UI on its
+    // explicit local-preview path instead of requesting a non-existent route.
+    void _orderId;
+    return [];
   },
 
   async sendMessage(
-    orderId: string,
-    messageText: string,
-    attachmentUrl?: string,
+    _orderId: string,
+    _messageText: string,
+    _attachmentUrl?: string,
   ): Promise<BackendChatMessageDto> {
-    return apiClient<BackendChatMessageDto>(`/orders/${orderId}/messages`, {
-      method: "POST",
-      body: JSON.stringify({ messageText, attachmentUrl }),
-    });
+    void _orderId;
+    void _messageText;
+    void _attachmentUrl;
+    throw new ApiError(
+      503,
+      "ORDER_CHAT_UNAVAILABLE",
+      "Order chat is not persisted until the reviewed messaging workflow is enabled.",
+    );
   },
 
   getLocalMessages(orderId: string, aliasOrderId?: string): LocalOrderChatMessage[] {

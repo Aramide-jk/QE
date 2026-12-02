@@ -42,6 +42,12 @@ export function getPrototypeCapabilities(): PrototypeCapabilities {
       inquiryMutation: limited(
         "After the reviewed inquiry migrations are applied, authenticated buyers and participating vendor owners can exchange non-payment inquiries and quotes.",
       ),
+      orderChatPersistence: unavailable(
+        "Order chat is not persisted until a reviewed messaging workflow is enabled.",
+      ),
+      pushNotificationDelivery: unavailable(
+        "Push notification subscriptions and delivery are not enabled in the prototype.",
+      ),
       dispatchMutation: unavailable(
         "Dispatch mutations have not migrated to the Next.js server boundary.",
       ),

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Eye, EyeOff } from "lucide-react";
+import { ArrowLeft, Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
 import { Suspense, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { FormField, TextInput } from "@/components/ui/form-field";
@@ -27,7 +27,7 @@ function AuthCardContent({ mode }: { mode: "login" | "signup" | "recovery" }) {
     mode === "recovery" && searchParams.get("reset") === "1";
 
   const copy = {
-    login: ["Welcome back", "Continue to your campus errands."],
+    login: ["Welcome back.", "Your campus life, made easier."],
     signup: ["Create your account", "Start ordering or requesting errands."],
     recovery: isPasswordReset
       ? [
@@ -83,16 +83,14 @@ function AuthCardContent({ mode }: { mode: "login" | "signup" | "recovery" }) {
         try {
           const res = await authApi.login({ identifier, password: pass });
           userRoles = res.user.roles || [];
-          const isRunnerRole = userRoles.includes("RUNNER");
           const parts = (res.user.fullName || "").split(" ");
           dispatch({
-            type: "UPDATE_PROFILE",
+            type: "START_REAL_SESSION",
             profile: {
               firstName: parts[0] || "User",
               lastName: parts.slice(1).join(" ") || "",
               email: res.user.email,
               phone: res.user.phone,
-              isRunner: isRunnerRole,
             },
           });
         } catch (apiErr: unknown) {
@@ -120,7 +118,7 @@ function AuthCardContent({ mode }: { mode: "login" | "signup" | "recovery" }) {
           userRoles = res.user.roles || [];
           const parts = (res.user.fullName || "").split(" ");
           dispatch({
-            type: "UPDATE_PROFILE",
+            type: "START_REAL_SESSION",
             profile: {
               firstName: parts[0] || name,
               lastName: parts.slice(1).join(" ") || "",
@@ -143,8 +141,6 @@ function AuthCardContent({ mode }: { mode: "login" | "signup" | "recovery" }) {
           return;
         }
       }
-
-      dispatch({ type: "SIGN_IN" });
 
       const fromParam = searchParams.get("from");
       let destination: string = routes.home;
@@ -171,27 +167,40 @@ function AuthCardContent({ mode }: { mode: "login" | "signup" | "recovery" }) {
     }
   }
   return (
-    <main className="grid min-h-dvh place-items-center bg-surface-welcome px-4 py-10 text-text">
+    <main className="relative flex min-h-dvh overflow-hidden bg-[#fbfdfb] px-5 py-7 text-text sm:px-10 sm:py-10">
+      <div className="pointer-events-none absolute -left-28 -top-36 size-[28rem] rounded-full bg-[#e3f5e6] sm:-left-20 sm:-top-48 sm:size-[34rem]" />
+      <div className="pointer-events-none absolute -bottom-52 -right-36 size-[35rem] rounded-full bg-[#e3f5e6] sm:-bottom-64 sm:-right-40 sm:size-[46rem]" />
+      <Link
+        href={routes.welcome}
+        className="relative z-10 inline-flex h-fit items-center gap-2 text-sm font-medium text-text hover:text-action focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-action sm:text-base"
+      >
+        <ArrowLeft className="size-5" aria-hidden="true" />
+        Back
+      </Link>
       <section
-        className="w-full max-w-md rounded-card border border-border bg-surface p-6 shadow-card sm:p-8"
+        className="relative z-10 mx-auto flex w-full max-w-[28rem] flex-col self-center pb-4 pt-10 sm:pb-7"
         aria-labelledby="auth-title"
       >
-        <Link
-          href={routes.welcome}
-          className="inline-flex items-center gap-2 text-sm font-medium text-text"
-        >
-          <Image
-            src="/brand/quickerrand-icon.png"
-            alt=""
-            width={38}
-            height={38}
-          />{" "}
-          QuickErrand
+        <Link href={routes.welcome} className="mx-auto flex flex-col items-center text-center" aria-label="QuickErrand welcome page">
+          <span className="relative mb-1 grid size-[7.5rem] place-items-center" aria-hidden="true">
+            <span className="welcome-ring absolute inset-0 z-20 rounded-full border-2 border-[#b9f1b9]" />
+            <span className="welcome-ring welcome-ring-delay absolute inset-4 z-20 rounded-full border-2 border-[#91e38d]" />
+            <span className="welcome-orbit absolute inset-0 z-30 rounded-full">
+              <span className="absolute -right-1 top-9 size-4 rounded-full bg-[#8bea32] shadow-[0_3px_9px_rgb(91_180_31_/_0.32)]" />
+            </span>
+            <span className="welcome-orbit-reverse absolute inset-4 z-30 rounded-full">
+              <span className="absolute -left-2 bottom-11 size-3.5 rounded-full bg-[#9bea31] shadow-[0_3px_9px_rgb(91_180_31_/_0.3)]" />
+            </span>
+            <Image src="/brand/quickerrand-icon.png" alt="" width={220} height={220} className="relative z-10 size-[72%] rounded-[1.4rem] object-cover" priority />
+          </span>
+          <span className="mt-3 text-xl font-bold tracking-tight text-[#005c36]">QuickErrand</span>
         </Link>
-        <h1 id="auth-title" className="mt-7 text-2xl font-semibold">
+        <div className="mt-9 text-center sm:mt-11">
+        <h1 id="auth-title" className="text-3xl font-bold tracking-tight text-[#123b29] sm:text-[2.65rem]">
           {copy[0]}
         </h1>
-        <p className="mt-2 text-sm leading-6 text-text-muted">{copy[1]}</p>
+        <p className="mt-2 text-base text-text-muted sm:text-lg">{copy[1]}</p>
+        </div>
         {errorMessage && (
           <div
             className="mt-4 rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-600"
@@ -210,7 +219,7 @@ function AuthCardContent({ mode }: { mode: "login" | "signup" | "recovery" }) {
               : "If this email belongs to an account, recovery instructions have been sent."}
           </div>
         ) : (
-          <form className="mt-6 grid gap-4" onSubmit={submit}>
+          <form className="mt-9 grid gap-5" onSubmit={submit}>
             {mode === "signup" && (
               <FormField label="Full name">
                 <TextInput
@@ -224,19 +233,24 @@ function AuthCardContent({ mode }: { mode: "login" | "signup" | "recovery" }) {
             )}
             {!isPasswordReset && (
               <FormField label="Email address">
+                <div className="relative">
+                <Mail className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-text-muted" aria-hidden="true" />
                 <TextInput
                   name="email"
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   autoComplete="email"
-                  required
+                  placeholder="Enter your email address"
+                  required className="w-full border-[#cfe2d3] py-3 pl-12 text-base placeholder:text-[#8d9b93]"
                 />
+                </div>
               </FormField>
             )}
             {(mode !== "recovery" || isPasswordReset) && (
               <FormField label="Password">
                 <div className="relative">
+                  <LockKeyhole className="pointer-events-none absolute left-4 top-1/2 z-10 size-5 -translate-y-1/2 text-text-muted" aria-hidden="true" />
                   <TextInput
                     name="password"
                     type={isPasswordVisible ? "text" : "password"}
@@ -247,7 +261,8 @@ function AuthCardContent({ mode }: { mode: "login" | "signup" | "recovery" }) {
                     }
                     minLength={8}
                     required
-                    className="w-full pr-12"
+                    placeholder={mode === "login" ? "Enter your password" : undefined}
+                    className="w-full border-[#cfe2d3] py-3 pl-12 pr-12 text-base placeholder:text-[#8d9b93]"
                   />
                   <button
                     type="button"
@@ -268,67 +283,15 @@ function AuthCardContent({ mode }: { mode: "login" | "signup" | "recovery" }) {
               </FormField>
             )}
             {mode === "login" && (
-              <div className="rounded-xl border border-border bg-surface-subtle p-3 text-xs">
-                <p className="font-medium text-text">
-                  Select a Supabase test account:
-                </p>
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setEmail("test-buyer@quickerrand.dev");
-                      setPassword("");
-                      setErrorMessage(null);
-                    }}
-                    className="rounded-lg border border-border bg-surface px-2.5 py-1 text-xs font-medium text-text hover:border-action hover:text-action"
-                  >
-                    Buyer
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setEmail("test-vendor@quickerrand.dev");
-                      setPassword("");
-                      setErrorMessage(null);
-                    }}
-                    className="rounded-lg border border-border bg-surface px-2.5 py-1 text-xs font-medium text-text hover:border-action hover:text-action"
-                  >
-                    Vendor
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setEmail("test-runner@quickerrand.dev");
-                      setPassword("");
-                      setErrorMessage(null);
-                    }}
-                    className="rounded-lg border border-border bg-surface px-2.5 py-1 text-xs font-medium text-text hover:border-action hover:text-action"
-                  >
-                    Runner
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setEmail("test-admin@quickerrand.dev");
-                      setPassword("");
-                      setErrorMessage(null);
-                    }}
-                    className="rounded-lg border border-border bg-surface px-2.5 py-1 text-xs font-medium text-text hover:border-action hover:text-action"
-                  >
-                    Super Admin
-                  </button>
-                </div>
-                <p className="mt-2 text-text-muted">
-                  Enter the password you created for that account in Supabase
-                  Auth. Passwords are never stored in this app.
-                </p>
-              </div>
+              <Link className="-mt-1 text-right text-sm font-medium text-action hover:underline" href={routes.forgotPassword}>
+                Forgot password?
+              </Link>
             )}
-            <Button type="submit" disabled={loading}>
+            <Button type="submit" disabled={loading} className="min-h-14 text-base font-semibold">
               {loading
                 ? "Connecting..."
                 : mode === "login"
-                  ? "Log in"
+                  ? "Log In"
                   : mode === "signup"
                     ? "Create account"
                     : isPasswordReset
@@ -339,25 +302,14 @@ function AuthCardContent({ mode }: { mode: "login" | "signup" | "recovery" }) {
         )}
         <div className="mt-5 flex flex-wrap justify-between gap-3 text-sm">
           {mode === "login" ? (
-            <>
-              <Link className="text-action" href={routes.forgotPassword}>
-                Forgot password?
-              </Link>
-              <Link className="text-action" href={routes.signup}>
-                Create account
-              </Link>
-            </>
+            <p className="w-full text-center text-text-muted">Don&apos;t have an account? <Link className="font-semibold text-action hover:underline" href={routes.signup}>Sign up</Link></p>
           ) : (
             <Link className="text-action" href={routes.login}>
               Back to log in
             </Link>
           )}
         </div>
-        <p className="mt-6 border-t border-border pt-4 text-xs leading-5 text-text-muted">
-          Account access uses the configured QuickErrand server service.
-          Marketplace actions remain subject to service availability and
-          approval gates.
-        </p>
+        <p className="mt-12 text-center text-xs text-text-muted">Secure account access</p>
       </section>
     </main>
   );

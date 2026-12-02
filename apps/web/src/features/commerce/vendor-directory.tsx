@@ -1,6 +1,15 @@
 "use client";
 
-import { Search, Star } from "lucide-react";
+import {
+  CakeSlice,
+  CupSoda,
+  MapPin,
+  Sandwich,
+  Search,
+  SlidersHorizontal,
+  Star,
+  Utensils,
+} from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
@@ -10,13 +19,36 @@ import { vendorApi, mapBackendVendorToFrontend } from "@/lib/api/vendor.api";
 import { campusApi } from "@/lib/api/campus.api";
 import {
   availableMenuPreview,
-  foodCategories,
   productSearchText,
   vendorMatchesFoodCategory,
   vendors,
   type Vendor,
   type VendorKind,
 } from "./catalog";
+
+type FoodCategoryTab = "all" | "meals" | "quick-bites" | "bakery-treats" | "drinks";
+
+const foodCategoryTabs: Array<{
+  id: Exclude<FoodCategoryTab, "all">;
+  label: string;
+  productCategoryIds: string[];
+  icon: typeof Utensils;
+}> = [
+  { id: "meals", label: "Meals", productCategoryIds: ["meals"], icon: Utensils },
+  {
+    id: "quick-bites",
+    label: "Quick Bites",
+    productCategoryIds: ["quick-bites", "shawarma-wraps", "snacks-pastries"],
+    icon: Sandwich,
+  },
+  {
+    id: "bakery-treats",
+    label: "Bakery",
+    productCategoryIds: ["bread-bakery", "ice-cream-desserts"],
+    icon: CakeSlice,
+  },
+  { id: "drinks", label: "Drinks", productCategoryIds: ["drinks"], icon: CupSoda },
+];
 
 export function VendorDirectory({ kind }: { kind: VendorKind }) {
   const urlQuery = useSyncExternalStore(
@@ -27,7 +59,8 @@ export function VendorDirectory({ kind }: { kind: VendorKind }) {
   const [queryOverride, setQueryOverride] = useState<string | null>(null);
   const query = queryOverride ?? urlQuery;
   const [status, setStatus] = useState("All");
-  const [category, setCategory] = useState("all");
+  const [category, setCategory] = useState<FoodCategoryTab>("all");
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [liveVendors, setLiveVendors] = useState<Vendor[]>([]);
 
   useEffect(() => {
@@ -67,6 +100,9 @@ export function VendorDirectory({ kind }: { kind: VendorKind }) {
   }, [liveVendors]);
 
   const food = kind === "food";
+  const selectedFoodCategory = foodCategoryTabs.find(
+    (tab) => tab.id === category,
+  );
   const available = useMemo(
     () =>
       mergedVendors.filter(
@@ -75,26 +111,36 @@ export function VendorDirectory({ kind }: { kind: VendorKind }) {
           (status === "All" || vendor.status === status) &&
           (!food ||
             category === "all" ||
-            vendorMatchesFoodCategory(vendor, category)) &&
+            selectedFoodCategory?.productCategoryIds.some((categoryId) =>
+                vendorMatchesFoodCategory(vendor, categoryId),
+              )) &&
           `${vendor.name} ${vendor.category} ${vendor.products.map(productSearchText).join(" ")}`
             .toLowerCase()
             .includes(query.toLowerCase()),
       ),
-    [category, food, kind, mergedVendors, query, status],
+    [food, kind, mergedVendors, query, selectedFoodCategory, status],
   );
   return (
     <BuyerPage
-      eyebrow="Explore campus"
-      title={food ? "Food & Drinks" : "Groceries & Shops"}
+      eyebrow={food ? undefined : "Explore campus"}
+      title={food ? "Good food, right around you." : "Groceries & Shops"}
+      titleClassName={food ? "text-3xl sm:text-4xl" : undefined}
       description={
         food
-          ? "From quick bites to proper meals, find what works for your day."
+          ? (
+              <span className="inline-flex items-center gap-2 text-base text-[#697a70] sm:text-lg">
+                <MapPin className="size-5 text-[#00843d]" aria-hidden="true" />
+                Discover food around your campus
+              </span>
+            )
           : "Shop everyday essentials from trusted stores around campus."
       }
     >
-      <div className="flex flex-col gap-3 lg:flex-row">
+      <div className={food ? "relative" : "flex flex-col gap-3 lg:flex-row"}>
         <label className="relative flex-1">
-          <span className="sr-only">Search vendors or products</span>
+          <span className="sr-only">
+            {food ? "What would you like to eat?" : "Search vendors or products"}
+          </span>
           <Search
             aria-hidden
             className="absolute left-4 top-1/2 size-5 -translate-y-1/2 text-text-muted"
@@ -102,50 +148,87 @@ export function VendorDirectory({ kind }: { kind: VendorKind }) {
           <input
             value={query}
             onChange={(event) => setQueryOverride(event.target.value)}
-            placeholder="Search vendors or products"
-            className="min-h-12 w-full rounded-xl border border-border bg-surface pl-12 pr-4 text-sm outline-none focus:border-focus"
+            placeholder={
+              food ? "What would you like to eat?" : "Search vendors or products"
+            }
+            className={`w-full border border-border bg-surface pl-12 text-sm outline-none focus:border-focus ${food ? "min-h-16 rounded-2xl pr-16 text-base sm:text-lg" : "min-h-12 rounded-xl pr-4"}`}
           />
         </label>
-        <div
-          className="flex gap-2 overflow-x-auto"
-          aria-label="Filter by status"
-        >
-          {["All", "Open", "Busy", "Closed"].map((item) => (
-            <button
-              key={item}
-              type="button"
-              aria-pressed={status === item}
-              onClick={() => setStatus(item)}
-              className={`min-h-12 rounded-xl border px-5 text-sm font-medium ${status === item ? "border-border-strong bg-surface-brand-soft text-action" : "border-border bg-surface text-text-muted"}`}
-            >
-              {item}
-            </button>
-          ))}
-        </div>
-      </div>
-      {food && (
-        <section className="mt-4" aria-label="Browse food categories">
-          <div className="flex gap-2 overflow-x-auto pb-1">
+        {food ? (
+          <>
             <button
               type="button"
-              aria-pressed={category === "all"}
-              onClick={() => setCategory("all")}
-              className={`min-h-10 shrink-0 rounded-xl border px-4 text-sm ${category === "all" ? "border-border-strong bg-surface-brand-soft text-action" : "border-border bg-surface text-text-muted"}`}
+              aria-label="Filter by status"
+              aria-expanded={filtersOpen}
+              onClick={() => setFiltersOpen((open) => !open)}
+              className="absolute right-3 top-3 grid size-10 place-items-center rounded-xl text-[#0b6640] hover:bg-surface-brand-soft"
             >
-              All food
+              <SlidersHorizontal className="size-6" aria-hidden="true" />
             </button>
-            {foodCategories.map((item) => (
+            {filtersOpen && (
+              <div className="mt-2 flex gap-2 overflow-x-auto" aria-label="Filter by status">
+                {["All", "Open", "Busy", "Closed"].map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    aria-pressed={status === item}
+                    onClick={() => setStatus(item)}
+                    className={`min-h-10 rounded-xl border px-4 text-sm font-medium ${status === item ? "border-border-strong bg-surface-brand-soft text-action" : "border-border bg-surface text-text-muted"}`}
+                  >
+                    {item}
+                  </button>
+                ))}
+              </div>
+            )}
+          </>
+        ) : (
+          <div className="flex gap-2 overflow-x-auto" aria-label="Filter by status">
+            {["All", "Open", "Busy", "Closed"].map((item) => (
               <button
-                key={item.id}
+                key={item}
                 type="button"
-                aria-pressed={category === item.id}
-                onClick={() => setCategory(item.id)}
-                className={`min-h-10 shrink-0 rounded-xl border px-4 text-sm ${category === item.id ? "border-border-strong bg-surface-brand-soft text-action" : "border-border bg-surface text-text-muted"}`}
+                aria-pressed={status === item}
+                onClick={() => setStatus(item)}
+                className={`min-h-12 rounded-xl border px-5 text-sm font-medium ${status === item ? "border-border-strong bg-surface-brand-soft text-action" : "border-border bg-surface text-text-muted"}`}
               >
-                {item.label}
-                {item.localRecommendation ? " · ABU picks" : ""}
+                {item}
               </button>
             ))}
+          </div>
+        )}
+      </div>
+      {food && (
+        <section className="mt-8" aria-label="Browse food categories">
+          <div className="flex items-center justify-between gap-4">
+            <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
+              Browse by category
+            </h2>
+            {category !== "all" && (
+              <button
+                type="button"
+                onClick={() => setCategory("all")}
+                className="text-sm font-medium text-action hover:underline"
+              >
+                View all
+              </button>
+            )}
+          </div>
+          <div className="mt-4 grid grid-cols-4 gap-2 sm:gap-3">
+            {foodCategoryTabs.map((item) => {
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-pressed={category === item.id}
+                  onClick={() => setCategory(item.id)}
+                  className={`flex min-h-16 flex-col items-center justify-center gap-1 rounded-xl border px-1 text-center text-xs leading-tight font-medium transition-colors sm:min-h-24 sm:gap-1.5 sm:px-3 sm:text-base ${category === item.id ? "border-[#0b7b4e] bg-[#effaf1] text-[#075337]" : "border-border bg-surface text-[#405447] hover:border-border-strong"}`}
+                >
+                  <Icon className="size-5 text-[#176d47] sm:size-7" aria-hidden="true" />
+                  {item.label}
+                </button>
+              );
+            })}
           </div>
         </section>
       )}
@@ -191,9 +274,23 @@ export function VendorDirectory({ kind }: { kind: VendorKind }) {
                       : `Delivery from ₦${vendor.deliveryMinor / 100}`}
                   </span>
                 </div>
-                {food && availableMenuPreview(vendor, category).length > 0 && (
+                {food &&
+                  availableMenuPreview(vendor).filter(
+                    (product) =>
+                      !selectedFoodCategory ||
+                      selectedFoodCategory.productCategoryIds.includes(
+                        product.categoryId ?? "",
+                      ),
+                  ).length > 0 && (
                   <p className="mt-3 line-clamp-2 text-xs leading-5 text-text-muted">
-                    {availableMenuPreview(vendor, category)
+                    {availableMenuPreview(vendor)
+                      .filter(
+                        (product) =>
+                          !selectedFoodCategory ||
+                          selectedFoodCategory.productCategoryIds.includes(
+                            product.categoryId ?? "",
+                          ),
+                      )
                       .slice(0, 3)
                       .map((product) => product.name)
                       .join(" · ")}
@@ -211,6 +308,7 @@ export function VendorDirectory({ kind }: { kind: VendorKind }) {
             onClick={() => {
               setQueryOverride("");
               setStatus("All");
+              setCategory("all");
             }}
             className="mt-2 text-sm font-medium text-action"
           >

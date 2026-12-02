@@ -1456,31 +1456,23 @@ export function VendorWorkspaceProvider({ children }: { children: ReactNode }) {
           status,
         }),
       transitionOrder: async (orderId, status) => {
-        dispatch({ type: "ORDER_TRANSITION", orderId, status });
         const isUuid =
           /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
             orderId,
           );
         if (isUuid) {
-          let backendStatus = "PREPARING";
-          if (status === "Preparing") backendStatus = "PREPARING";
-          else if (status === "Packing") backendStatus = "PACKING";
-          else if (status === "Ready for pickup")
-            backendStatus = "READY_FOR_PICKUP";
-          else if (status === "Rejected") backendStatus = "REJECTED";
-          else if (status === "Cancelled") backendStatus = "CANCELLED";
-          else if (status === "Completed") backendStatus = "DELIVERED";
-          else if (status === "Awaiting buyer payment")
-            backendStatus = "PAYMENT_REQUIRED";
-          else if (status === "Price revision requested")
-            backendStatus = "PRICE_REVISION_REQUESTED";
-
-          try {
-            await vendorApi.updateOrderStatus(orderId, backendStatus);
-          } catch (err) {
-            console.warn("Live order transition warning:", err);
+          if (status !== "Rejected") {
+            throw new Error(
+              "Live manual orders can only be rejected until payment and dispatch workflows are approved.",
+            );
           }
+          await vendorApi.updateOrderStatus(
+            orderId,
+            "REJECTED",
+            "Vendor declined the manual order request.",
+          );
         }
+        dispatch({ type: "ORDER_TRANSITION", orderId, status });
       },
       sendQuote: (inquiryId, quote) =>
         dispatch({ type: "SEND_QUOTE", inquiryId, quote }),

@@ -25,6 +25,8 @@ export interface PrototypeCapabilities {
     readonly gasOrdering: DisabledCapability;
     readonly orderMutation: LimitedCapability;
     readonly inquiryMutation: LimitedCapability;
+    readonly orderChatPersistence: DisabledCapability;
+    readonly pushNotificationDelivery: DisabledCapability;
     readonly dispatchMutation: DisabledCapability;
     readonly storageMutation: DisabledCapability;
   };

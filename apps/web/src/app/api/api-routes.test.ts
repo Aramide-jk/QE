@@ -29,6 +29,8 @@ describe("prototype API routes", () => {
     expect(body.operations.gasOrdering.state).toBe("unavailable");
     expect(body.operations.orderMutation.state).toBe("limited");
     expect(body.operations.inquiryMutation.state).toBe("limited");
+    expect(body.operations.orderChatPersistence.state).toBe("unavailable");
+    expect(body.operations.pushNotificationDelivery.state).toBe("unavailable");
     expect(body.operations.dispatchMutation.state).toBe("unavailable");
     expect(body.operations.storageMutation.state).toBe("unavailable");
   });

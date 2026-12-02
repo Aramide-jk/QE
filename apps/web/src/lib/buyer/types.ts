@@ -337,6 +337,7 @@ export interface CreateOrderInput {
 export type BuyerDemoAction =
   | { type: "HYDRATE"; state: BuyerDemoState }
   | { type: "SIGN_IN" }
+  | { type: "START_REAL_SESSION"; profile: Pick<BuyerProfile, "firstName" | "lastName" | "email" | "phone"> }
   | { type: "SIGN_OUT" }
   | { type: "ADD_CART_ITEM"; item: CartItem }
   | { type: "SET_CART_QUANTITY"; itemId: string; quantity: number }

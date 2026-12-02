@@ -234,12 +234,6 @@ export interface UpdateCatalogItemDto {
   isAvailable?: boolean;
 }
 
-export interface RevisePriceDto {
-  revisedSubtotalKobo?: number;
-  revisedTotalKobo?: number;
-  reason: string;
-}
-
 export interface CreateVendorApplicationDto {
   campusId: string;
   name: string;
@@ -350,19 +344,6 @@ export const vendorApi = {
     });
   },
 
-  async reviseOrderPrice(
-    vendorId: string,
-    orderId: string,
-    dto: RevisePriceDto,
-  ): Promise<Record<string, unknown>> {
-    return apiClient<Record<string, unknown>>(
-      `/vendors/${vendorId}/orders/${orderId}/revise-price`,
-      {
-        method: "POST",
-        body: JSON.stringify(dto),
-      },
-    );
-  },
 };
 
 export function mapBackendOrderToVendorOrder(

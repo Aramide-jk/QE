@@ -12,15 +12,11 @@ export interface OrderItemInputDto {
 }
 
 export interface OrderQuoteRequestDto {
-  campusId: string;
-  vendorId?: string;
-  serviceType: string;
-  items: OrderItemInputDto[];
-  pickupLatitude: number;
-  pickupLongitude: number;
-  dropoffLatitude: number;
-  dropoffLongitude: number;
-  fulfillmentMode?: "DELIVERY" | "PICKUP";
+  vendorId: string;
+  items: Array<Pick<Required<OrderItemInputDto>, "catalogItemId" | "quantity">>;
+  pickup: { latitude: number; longitude: number };
+  dropoff: { latitude: number; longitude: number };
+  fulfillmentMode: "DELIVERY" | "PICKUP";
   packagingFeeKobo?: number;
   tipKobo?: number;
 }
@@ -37,18 +33,15 @@ export interface QuoteBreakdownDto {
 }
 
 export interface OrderQuoteResponseDto {
-  quoteId: string;
-  checkoutMode: "EXPRESS" | "MANUAL";
-  isExpressEligible: boolean;
-  eligibilityReason: string;
-  subtotalKobo: number;
-  deliveryFeeKobo: number;
-  serviceFeeKobo: number;
-  packagingFeeKobo: number;
-  tipKobo: number;
-  totalKobo: number;
-  currency: string;
-  expiresAt: string;
+  quote: QuoteBreakdownDto;
+  checkout: {
+    checkoutMode: "EXPRESS" | "MANUAL";
+    isExpressEligible: boolean;
+    reason: string;
+  };
+  distanceMeters: number;
+  quoteStatus: "PREVIEW_ONLY";
+  notice: string;
 }
 
 export interface CreateOrderDto {
@@ -118,11 +111,6 @@ export interface BackendOrderDto {
   deliveryPin?: string;
   createdAt: string;
   updatedAt: string;
-}
-
-export interface ConfirmPriceRevisionDto {
-  approved: boolean;
-  buyerNote?: string;
 }
 
 export function mapBackendOrderToDemoOrder(
@@ -310,47 +298,4 @@ export const orderApi = {
     return apiClient<BackendOrderDto>(`/orders/${orderId}`);
   },
 
-  async confirmPriceRevision(
-    orderId: string,
-    dto: ConfirmPriceRevisionDto,
-  ): Promise<BackendOrderDto> {
-    return apiClient<BackendOrderDto>(`/orders/${orderId}/confirm-price`, {
-      method: "POST",
-      body: JSON.stringify(dto),
-    });
-  },
-
-  async simulatePayment(
-    orderId: string,
-  ): Promise<{ order: BackendOrderDto; paymentIntent: unknown }> {
-    return apiClient<{ order: BackendOrderDto; paymentIntent: unknown }>(
-      `/orders/${orderId}/simulate-payment`,
-      {
-        method: "POST",
-      },
-    );
-  },
-
-  async checkRunnerCapacity(params: {
-    campusId: string;
-    latitude?: number;
-    longitude?: number;
-    serviceType?: string;
-  }): Promise<{
-    available: boolean;
-    eligibleRunnersCount: number;
-    estimatedPickupMinutes: number;
-  }> {
-    const q = new URLSearchParams({
-      campusId: params.campusId,
-      ...(params.latitude !== undefined && {
-        latitude: params.latitude.toString(),
-      }),
-      ...(params.longitude !== undefined && {
-        longitude: params.longitude.toString(),
-      }),
-      ...(params.serviceType && { serviceType: params.serviceType }),
-    });
-    return apiClient(`/dispatch/capacity?${q.toString()}`);
-  },
 };

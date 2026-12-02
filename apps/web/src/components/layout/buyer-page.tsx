@@ -8,6 +8,8 @@ export function BuyerPage({
   eyebrow,
   title,
   description,
+  titleClassName,
+  descriptionClassName,
   actions,
   backHref = routes.home,
   backLabel = "Home",
@@ -15,7 +17,9 @@ export function BuyerPage({
 }: {
   eyebrow?: string;
   title: string;
-  description?: string;
+  description?: ReactNode;
+  titleClassName?: string;
+  descriptionClassName?: string;
   actions?: ReactNode;
   backHref?: string;
   backLabel?: string;
@@ -38,13 +42,17 @@ export function BuyerPage({
                 {eyebrow}
               </p>
             )}
-            <h1 className="mt-1 text-xl font-semibold tracking-tight sm:text-2xl">
+            <h1
+              className={`mt-1 text-xl font-semibold tracking-tight sm:text-2xl ${titleClassName ?? ""}`}
+            >
               {title}
             </h1>
             {description && (
-              <p className="mt-2 text-sm leading-6 text-text-muted sm:text-base">
+              <div
+                className={`mt-2 text-sm leading-6 text-text-muted sm:text-base ${descriptionClassName ?? ""}`}
+              >
                 {description}
-              </p>
+              </div>
             )}
           </div>
           {actions}

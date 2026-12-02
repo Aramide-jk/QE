@@ -44,6 +44,13 @@ export interface CreateAddressDto {
   isDefault?: boolean;
 }
 
+export interface UpdateAddressDto {
+  label?: string;
+  addressText?: string;
+  accessNotes?: string | null;
+  isDefault?: boolean;
+}
+
 export const campusApi = {
   async listCampuses(): Promise<CampusDto[]> {
     return apiClient<CampusDto[]>("/campuses");
@@ -84,6 +91,16 @@ export const campusApi = {
   async deleteSavedAddress(id: string): Promise<void> {
     await apiClient(`/users/me/addresses/${id}`, {
       method: "DELETE",
+    });
+  },
+
+  async updateSavedAddress(
+    id: string,
+    dto: UpdateAddressDto,
+  ): Promise<SavedAddressDto> {
+    return apiClient<SavedAddressDto>(`/users/me/addresses/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify(dto),
     });
   },
 };

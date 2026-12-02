@@ -44,11 +44,19 @@ import {
   TextInput,
 } from "@/components/ui/form-field";
 import { useBuyerDemo } from "@/features/buyer-state/buyer-demo-provider";
-import { authApi, campusApi, getStoredToken, runnerApi } from "@/lib/api";
+import {
+  authApi,
+  campusApi,
+  getStoredToken,
+  orderApi,
+  mapBackendOrderToDemoOrder,
+  runnerApi,
+} from "@/lib/api";
 import { formatNaira } from "@/lib/buyer/format";
 import { routes } from "@/lib/routes";
 import { imageKitApi } from "@/lib/api/imagekit.api";
 import type {
+  DemoOrder,
   RunnerApplication,
   RunnerService,
   SavedPlace,
@@ -64,6 +72,9 @@ type Panel =
   | "feedback"
   | "runner"
   | "issue";
+
+const persistedIdPattern =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export function ProfileScreen() {
   const router = useRouter();
@@ -82,6 +93,7 @@ export function ProfileScreen() {
   const [panel, setPanel] = useState<Panel | null>(null);
   const [notice, setNotice] = useState("");
   const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const [liveOrders, setLiveOrders] = useState<DemoOrder[] | null>(null);
   const avatarInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -127,6 +139,12 @@ export function ProfileScreen() {
           }
         })
         .catch(() => {});
+      orderApi
+        .listMyOrders()
+        .then((orders) => setLiveOrders(orders.map(mapBackendOrderToDemoOrder)))
+        .catch(() => {
+          // A guest or an unavailable backend keeps the local preview summary.
+        });
     }
   }, [dispatch]);
 
@@ -146,10 +164,11 @@ export function ProfileScreen() {
       router.push(routes.login);
     }
   }
-  const completedOrders = state.orders.filter(
+  const summaryOrders = liveOrders ?? state.orders;
+  const completedOrders = summaryOrders.filter(
     (order) => order.status === "completed",
   ).length;
-  const activeOrders = state.orders.filter(
+  const activeOrders = summaryOrders.filter(
     (order) => order.status === "active" || order.status === "scheduled",
   ).length;
   const refundRecords = state.walletActivities.filter(
@@ -231,7 +250,38 @@ export function ProfileScreen() {
       instructions: String(data.get("instructions")),
     };
     if (editingPlace) {
-      updatePlace({ ...editingPlace, ...place });
+      const token = getStoredToken();
+      if (
+        token &&
+        persistedIdPattern.test(editingPlace.id) &&
+        process.env.NODE_ENV !== "test"
+      ) {
+        try {
+          const remote = await campusApi.updateSavedAddress(editingPlace.id, {
+            label: place.label,
+            addressText: place.address,
+            accessNotes: [place.landmark, place.instructions]
+              .filter(Boolean)
+              .join(" · "),
+          });
+          updatePlace({
+            ...editingPlace,
+            ...place,
+            address: remote.addressText,
+            instructions: remote.deliveryInstructions || "",
+            isDefault: remote.isDefault,
+          });
+        } catch (error) {
+          setNotice(
+            error instanceof Error
+              ? error.message
+              : "Saved place could not be updated.",
+          );
+          return;
+        }
+      } else {
+        updatePlace({ ...editingPlace, ...place });
+      }
       setEditingPlace(null);
       setNotice("Saved place updated.");
     } else {
@@ -270,6 +320,50 @@ export function ProfileScreen() {
     }
   }
 
+  async function makeDefaultPlace(place: SavedPlace) {
+    const token = getStoredToken();
+    if (
+      token &&
+      persistedIdPattern.test(place.id) &&
+      process.env.NODE_ENV !== "test"
+    ) {
+      try {
+        await campusApi.updateSavedAddress(place.id, { isDefault: true });
+      } catch (error) {
+        setNotice(
+          error instanceof Error
+            ? error.message
+            : "Default saved place could not be updated.",
+        );
+        return;
+      }
+    }
+    setDefaultPlace(place.id);
+    setNotice(`${place.label} is now your default saved place.`);
+  }
+
+  async function deletePlace(place: SavedPlace) {
+    const token = getStoredToken();
+    if (
+      token &&
+      persistedIdPattern.test(place.id) &&
+      process.env.NODE_ENV !== "test"
+    ) {
+      try {
+        await campusApi.deleteSavedAddress(place.id);
+      } catch (error) {
+        setNotice(
+          error instanceof Error
+            ? error.message
+            : "Saved place could not be removed.",
+        );
+        return;
+      }
+    }
+    removePlace(place.id);
+    setNotice(`${place.label} removed from saved places.`);
+  }
+
   return (
     <BuyerPage
       eyebrow="Account"
@@ -296,14 +390,20 @@ export function ProfileScreen() {
           <section className="rounded-card border border-border bg-surface p-5 sm:p-6">
             <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
               <div className="relative shrink-0">
-                <Image
-                  className="size-22 rounded-full object-cover ring-4 ring-surface-brand-soft"
-                  src={profile.avatar}
-                  width={88}
-                  height={88}
-                  alt={`${profile.firstName} ${profile.lastName}`}
-                  unoptimized={profile.avatar.startsWith("data:")}
-                />
+                {profile.avatar ? (
+                  <Image
+                    className="size-22 rounded-full object-cover ring-4 ring-surface-brand-soft"
+                    src={profile.avatar}
+                    width={88}
+                    height={88}
+                    alt={`${profile.firstName} ${profile.lastName}`}
+                    unoptimized={profile.avatar.startsWith("data:")}
+                  />
+                ) : (
+                  <div className="grid size-22 place-items-center rounded-full bg-surface-brand-soft text-2xl font-semibold text-action ring-4 ring-surface-brand-soft" aria-label="No profile photo">
+                    {`${profile.firstName[0] || "U"}${profile.lastName[0] || ""}`}
+                  </div>
+                )}
                 <input
                   ref={avatarInputRef}
                   type="file"
@@ -341,7 +441,7 @@ export function ProfileScreen() {
                       Buyer
                     </span>
                     <span className="rounded-full bg-surface-subtle px-2.5 py-1 text-xs font-medium text-text-muted">
-                      {state.isSignedIn ? "Demo account" : "Guest access"}
+                      {state.isSignedIn ? "Account" : "Guest access"}
                     </span>
                   </div>
                 </div>
@@ -447,7 +547,7 @@ export function ProfileScreen() {
                   <div className="flex flex-wrap gap-2 sm:justify-end">
                     <button
                       className="min-h-11 rounded-lg px-2.5 text-xs font-medium text-action hover:bg-surface-brand-soft disabled:text-text-muted"
-                      onClick={() => setDefaultPlace(place.id)}
+                      onClick={() => void makeDefaultPlace(place)}
                       disabled={place.isDefault}
                     >
                       Set default
@@ -467,22 +567,7 @@ export function ProfileScreen() {
                             ? "Set another location as default before deleting this one"
                             : `Delete ${place.label}`
                         }
-                        onClick={() => {
-                          const token = getStoredToken();
-                          if (
-                            token &&
-                            place.id.includes("-") &&
-                            process.env.NODE_ENV !== "test"
-                          ) {
-                            campusApi
-                              .deleteSavedAddress(place.id)
-                              .catch(() => {});
-                          }
-                          removePlace(place.id);
-                          setNotice(
-                            `${place.label} removed from saved places.`,
-                          );
-                        }}
+                        onClick={() => void deletePlace(place)}
                       >
                         Delete
                       </button>

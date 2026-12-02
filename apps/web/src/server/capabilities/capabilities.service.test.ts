@@ -14,6 +14,8 @@ describe("getPrototypeCapabilities", () => {
       gasOrdering: expect.objectContaining({ state: "unavailable" }),
       orderMutation: expect.objectContaining({ state: "limited" }),
       inquiryMutation: expect.objectContaining({ state: "limited" }),
+      orderChatPersistence: expect.objectContaining({ state: "unavailable" }),
+      pushNotificationDelivery: expect.objectContaining({ state: "unavailable" }),
       dispatchMutation: expect.objectContaining({ state: "unavailable" }),
       storageMutation: expect.objectContaining({ state: "unavailable" }),
     });

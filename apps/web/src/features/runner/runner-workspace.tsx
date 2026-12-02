@@ -168,10 +168,6 @@ function createLocalMessageId(prefix: string): string {
   return `${prefix}-${new Date().getTime()}`;
 }
 
-function getErrorMessage(error: unknown, fallback: string): string {
-  return error instanceof Error && error.message ? error.message : fallback;
-}
-
 export function RunnerWorkspace({ view }: { view: RunnerView }) {
   const { state } = useBuyerDemo();
   const runner = state.runnerProfile;
@@ -703,7 +699,6 @@ function Jobs({
     null,
   );
   const [pin, setPin] = useState("");
-  const [verifying, setVerifying] = useState(false);
   const [pinError, setPinError] = useState("");
   const [isChatOpen, setIsChatOpen] = useState(false);
 
@@ -853,21 +848,9 @@ function Jobs({
       setNotice("Job accepted! Safe transit navigation enabled below.");
       return;
     }
-    try {
-      setNotice("Claiming dispatch offer...");
-      await runnerApi.claimOffer(offer.id);
-      setAccepted(offer.id);
-      setNotice("Job successfully claimed! Proceed to pickup handover.");
-      await onRefresh?.();
-    } catch (err: unknown) {
-      console.warn("Claim offer error:", err);
-      setNotice(
-        getErrorMessage(
-          err,
-          "Could not claim offer. It may have expired or been claimed by another runner.",
-        ),
-      );
-    }
+    setNotice(
+      "Live dispatch is not enabled in this prototype, so this offer cannot be claimed.",
+    );
   };
 
   const handleVerifyPickup = async () => {
@@ -876,18 +859,7 @@ function Jobs({
       setPinError("Please enter the 4-digit pickup PIN.");
       return;
     }
-    setVerifying(true);
-    setPinError("");
-    try {
-      await runnerApi.verifyPickupPin(liveAssignment.jobId, pin.trim());
-      setPin("");
-      setNotice("Pickup verified! Order is now in transit to customer.");
-      await onRefresh?.();
-    } catch (err: unknown) {
-      setPinError(getErrorMessage(err, "Invalid pickup PIN. In testing: use 1234"));
-    } finally {
-      setVerifying(false);
-    }
+    setPinError("Pickup verification is unavailable until live dispatch is enabled.");
   };
 
   const handleVerifyDelivery = async () => {
@@ -896,18 +868,7 @@ function Jobs({
       setPinError("Please enter the 4-digit delivery PIN.");
       return;
     }
-    setVerifying(true);
-    setPinError("");
-    try {
-      await runnerApi.verifyDeliveryPin(liveAssignment.jobId, pin.trim());
-      setPin("");
-      setNotice("Delivery verified! Order completed and earnings credited.");
-      await onRefresh?.();
-    } catch (err: unknown) {
-      setPinError(getErrorMessage(err, "Invalid delivery PIN. In testing: use 1234"));
-    } finally {
-      setVerifying(false);
-    }
+    setPinError("Delivery verification is unavailable until live dispatch is enabled.");
   };
 
   const isRunnerAssigned = liveAssignment?.job?.status === "RUNNER_ASSIGNED";
@@ -1190,10 +1151,10 @@ function Jobs({
                   />
                   <Button
                     className="flex-1 text-xs min-h-9"
-                    disabled={verifying || !pin.trim()}
+                    disabled={!pin.trim()}
                     onClick={handleVerifyPickup}
                   >
-                    {verifying ? "Verifying..." : "Confirm Pickup"}
+                    Confirm Pickup
                   </Button>
                 </div>
                 {pinError && <p className="text-xs text-danger">{pinError}</p>}
@@ -1220,10 +1181,10 @@ function Jobs({
                   />
                   <Button
                     className="flex-1 text-xs min-h-9"
-                    disabled={verifying || !pin.trim()}
+                    disabled={!pin.trim()}
                     onClick={handleVerifyDelivery}
                   >
-                    {verifying ? "Verifying..." : "Confirm Delivery"}
+                    Confirm Delivery
                   </Button>
                 </div>
                 {pinError && <p className="text-xs text-danger">{pinError}</p>}

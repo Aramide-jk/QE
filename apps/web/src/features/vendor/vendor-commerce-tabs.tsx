@@ -507,6 +507,12 @@ export function VendorOrdersTab() {
               ? "Order marked ready for its next authorised handover."
               : "Order completion recorded.",
       );
+    } catch (error) {
+      setNotice(
+        error instanceof Error
+          ? error.message
+          : "Order status could not be updated.",
+      );
     } finally {
       setTimeout(() => {
         setTransitioningIds((prev) => {
@@ -542,6 +548,12 @@ export function VendorOrdersTab() {
       await Promise.resolve(transitionOrder(order.id, nextStatus));
       setNotice(
         `Availability and payment confirmed. ${business.type === "gas" ? "Authorised refill" : business.type === "grocery" ? "Packing" : "Preparation"} can now begin.`,
+      );
+    } catch (error) {
+      setNotice(
+        error instanceof Error
+          ? error.message
+          : "Order availability could not be updated.",
       );
     } finally {
       setTimeout(() => {
@@ -796,6 +808,12 @@ export function VendorOrdersTab() {
                                 : business.type === "gas"
                                   ? "Refill in progress"
                                   : "Preparing",
+                            );
+                          } catch (error) {
+                            setNotice(
+                              error instanceof Error
+                                ? error.message
+                                : "Order preparation could not be started.",
                             );
                           } finally {
                             setTimeout(() => {
